@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=yes">
+<title>MS Mobius Strip — 全套资料门户</title>
+<style>
+* { margin: 0; padding: 0; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ====== Header ====== */
+.hd {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  padding: 36px 20px 44px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hd::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(108,92,231,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hd h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+.hd h1 b {
+  color: #00cec9;
+  font-weight: 800;
+}
+.hd .sub {
+  color: rgba(255,255,255,0.65);
+  font-size: 14px;
+  max-width: 500px;
+  margin: 0 auto 22px;
+  position: relative;
+  z-index: 1;
+}
+.hd-stats {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  position: relative;
+  z-index: 1;
+}
+.hd-stats > span {
+  padding: 0 18px;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.hd-stats > span:last-child { border-right: none; }
+.hd-stats .n {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  display: block;
+  line-height: 1.2;
+}
+
+/* ====== Container ====== */
+.ct {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ====== Search ====== */
+.srch {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+}
+.srch input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 15px;
+  padding: 6px 0;
+  background: transparent;
+}
+.srch .clr-btn {
+  cursor: pointer;
+  font-size: 20px;
+  color: #bbb;
+  padding: 4px 0 4px 10px;
+  display: none;
+}
+
+/* ====== Category Tabs ====== */
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.cat-tabs button {
+  border: 1px solid #d0d5dd;
+  background: #fff;
+  color: #555;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin: 0 6px 8px 0;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cat-tabs button.on {
+  background: #6c5ce7;
+  color: #fff;
+  border-color: #6c5ce7;
+  box-shadow: 0 2px 8px rgba(108,92,231,0.3);
+}
+
+/* ====== Section ====== */
+.sec {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.sec-hd {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #6c5ce7;
+  display: flex;
+  align-items: baseline;
+}
+.sec-hd em {
+  font-size: 12px;
+  color: #999;
+  font-weight: 400;
+  margin-left: 8px;
+  font-style: normal;
+}
+
+/* ====== Card ====== */
+.card {
+  border: 1px solid #f0f0f0;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: #fafbfc;
+}
+.card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #222;
+}
+.card p {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+.card .meta {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+.card .tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  margin-right: 8px;
+}
+.t-ppt  { background: #ede9fe; color: #7c3aed; }
+.t-video{ background: #fce7f3; color: #db2777; }
+.t-doc  { background: #dbeafe; color: #2563eb; }
+.t-audio{ background: #fef3c7; color: #d97706; }
+.t-img  { background: #e0e7ff; color: #4f46e5; }
+.t-dl   { background: #d1fae5; color: #059669; }
+
+/* ====== Buttons ====== */
+.btn {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 4px;
+  margin-right: 6px;
+  border: none;
+}
+.btn-p {
+  background: #6c5ce7;
+  color: #fff;
+}
+.btn-s {
+  background: #f0f0f0;
+  color: #555;
+}
+
+/* ====== FAQ ====== */
+.faq-banner {
+  background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: #6c5ce7;
+  font-weight: 500;
+}
+.faq-banner a {
+  color: #6c5ce7;
+  text-decoration: underline;
+}
+
+/* FAQ image gallery */
+.faq-gallery {
+  margin-bottom: 16px;
+}
+.faq-gallery-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 10px;
+}
+.faq-img-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -4px;
+}
+.faq-img-item {
+  width: calc(33.33% - 8px);
+  margin: 0 4px 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  cursor: pointer;
+  background: #f5f5f5;
+  -webkit-tap-highlight-color: transparent;
+}
+.faq-img-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.faq-img-item span {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  padding: 6px 0;
+}
+
+/* FAQ Q&A */
+.faq-q {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 0 13px 22px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  color: #333;
+}
+.faq-q::before {
+  content: '▶';
+  position: absolute;
+  left: 0;
+  top: 13px;
+  color: #6c5ce7;
+  font-size: 10px;
+  transition: transform 0.2s;
+  line-height: 1.5;
+}
+.faq-q.on {
+  color: #6c5ce7;
+}
+.faq-q.on::before {
+  content: '▼';
+  font-size: 10px;
+}
+.faq-a {
+  color: #666;
+  font-size: 14px;
+  padding: 10px 0 14px 22px;
+  display: none;
+  line-height: 1.75;
+}
+.faq-q.on + .faq-a {
+  display: block;
+}
+
+/* ====== Lightbox ====== */
+.lb-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.97);
+  z-index: 9999;
+  overflow: hidden;
+  touch-action: none;
+}
+.lb-overlay.show {
+  display: block;
+}
+.lb-zoom-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.lb-zoom-inner {
+  transform-origin: 0 0;
+  transition: transform 0.1s ease-out;
+}
+.lb-zoom-inner.reset {
+  transition: transform 0.3s ease-out;
+}
+.lb-overlay img {
+  display: block;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+}
+.lb-overlay .lb-close {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  color: #fff;
+  font-size: 32px;
+  font-weight: bold;
+  z-index: 10001;
+  cursor: pointer;
+  background: rgba(0,0,0,0.5);
+  width: 40px;
+  height: 40px;
+  line-height: 38px;
+  text-align: center;
+  border-radius: 50%;
+}
+.vd-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9998;
+  justify-content: center;
+  align-items: center;
+}
+.vd-overlay.show {
+  display: flex;
+}
+.vd-overlay video {
+  max-width: 98%;
+  max-height: 85%;
+  border-radius: 6px;
+  outline: none;
+}
+.vd-overlay .vd-close {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  color: #fff;
+  font-size: 32px;
+  font-weight: bold;
+  z-index: 10001;
+  cursor: pointer;
+  background: rgba(0,0,0,0.5);
+  width: 40px;
+  height: 40px;
+  line-height: 38px;
+  text-align: center;
+  border-radius: 50%;
+}
+.vd-loading {
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  padding: 20px;
+}
+.lb-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 22px;
+  line-height: 36px;
+  text-align: center;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ====== States ====== */
+.empty {
+  text-align: center;
+  padding: 50px 20px;
+  color: #999;
+  font-size: 14px;
+}
+.hidden {
+  display: none !important;
+}
+.ft {
+  text-align: center;
+  padding: 24px 20px;
+  color: #bbb;
+  font-size: 12px;
+}
+</style>
+<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'697341e774294ab49f2877999bc2d712'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+
+<!-- ====== Header ====== -->
+<div class="hd">
+  <h1>一站式了解 <b>Mobius Strip</b></h1>
+  <p class="sub">从入门到精通，MS课件、私享会课件、区块链发展史科普视频、课程录制、MS莫比乌斯财富课程录制合集、百问百答、操作教程，分类清晰，即点即看</p>
+  <div class="hd-stats">
+    <span><b class="n">45</b>份资料</span>
+    <span><b class="n">8</b>大分类</span>
+    <span><b class="n">&infin;</b>持续更新</span>
+  </div>
+</div>
+
+<!-- ====== Main ====== -->
+<div class="ct">
+
+  <!-- Search -->
+  <div class="srch">
+    <input id="q" type="text" placeholder="搜索资料..." onkeyup="doSearch()">
+    <span id="clr" class="clr-btn" onclick="clearSearch()">&times;</span>
+  </div>
+
+  <!-- Category Tabs -->
+  <div class="cat-tabs" id="tabs">
+    <button class="on" onclick="switchCat('all', this)">全部</button>
+    <button onclick="switchCat('intro', this)">MS简介</button>
+    <button onclick="switchCat('ppt', this)">MS课件</button>
+    <button onclick="switchCat('private', this)">私享会课件</button>
+    <button onclick="switchCat('video', this)">区块链发展史科普视频</button>
+    <button onclick="switchCat('course', this)">课程录制</button>
+    <button onclick="switchCat('wealth', this)">MS财富课程录制合集</button>
+    <button onclick="switchCat('faq', this)">百问百答</button>
+    <button onclick="switchCat('tutorial', this)">教程类</button>
+  </div>
+
+  <div id="main">
+
+    <!-- ========== MS简介 ========== -->
+    <div class="sec" data-cat="intro">
+      <div class="sec-hd">MS简介 <em>2张 + 2视频 + 2白皮书</em></div>
+
+      <!-- Rich intro card -->
+      <div class="card">
+        <h3>Mobius Strip 莫比乌斯带</h3>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.8;font-size:14px;color:#333">
+          <p style="margin:0 0 8px"><b>🔏 隐私Web3生态系统</b></p>
+          <p style="margin:0 0 8px">🔏 一个统一运转的隐私经济体</p>
+          <p style="margin:0 0 8px">一条链，五个原生应用，一个流通代币，一个能够持续强化的生态系统</p>
+          <p style="margin:0 0 12px"><b>MS代币是整个网络的核心功能资产‼️</b></p>
+
+          <p style="margin:0 0 6px"><b>🚀 下一代高性能隐私公链</b></p>
+          <p style="margin:0 0 8px">3秒出块 · 3000+ TPS · PoS+MasterNode 双层共识 · 一条链支撑全规模应用场景</p>
+
+          <p style="margin:0 0 6px"><b>🚀 五大原生应用模块</b></p>
+          <p style="margin:0 0 3px">1. Swap — 匿名去中心化交易</p>
+          <p style="margin:0 0 3px">2. Card Game — 链上K牌与游戏经济</p>
+          <p style="margin:0 0 3px">3. Pay — 全球化隐私支付与跨境结算</p>
+          <p style="margin:0 0 3px">4. Chat — 端到端加密匿名通信</p>
+          <p style="margin:0 0 10px">5. Dao — 社区驱动去中心化治理</p>
+
+          <p style="margin:0 0 6px"><b>🚀 MS愿景</b></p>
+          <p style="margin:0 0 6px">以隐私公链为核心，在其之上构建交易、支付、游戏、通信、治理五大生态模块，最终形成一个安全、去中心化、匿名化的数字世界。</p>
+          <p style="margin:0;color:#6c5ce7;font-weight:bold">千亿隐私市场已开启，无限之环，等你入场！🔥</p>
+        </div>
+        <div class="meta"><span class="tag t-img">简介</span>2026-08-03</div>
+      </div>
+
+      <!-- Images -->
+      <div class="card">
+        <h3>一图看懂MS</h3>
+        <div class="faq-gallery" style="margin-top:12px">
+          <div class="faq-img-row">
+            <div class="faq-img-item" onclick="openLightbox('_assets/images/intro/intro-01.jpg')">
+              <img src="_assets/images/intro/intro-01.jpg" alt="一图看懂MS-01">
+            </div>
+            <div class="faq-img-item" onclick="openLightbox('_assets/images/intro/intro-02.jpg')">
+              <img src="_assets/images/intro/intro-02.jpg" alt="一图看懂MS-02">
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:8px;font-size:12px;color:#888">点击图片可查看大图</p>
+      </div>
+
+      <!-- Videos -->
+      <div class="card">
+        <h3>MS视频介绍（中文版）</h3>
+        <p>MS莫比乌斯环项目官方介绍视频，全面了解项目背景、核心技术、经济模型与发展愿景。</p>
+        <div class="meta"><span class="tag t-audio">视频</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;_assets/videos/intro-zh-sm.mp4&#39;)" class="btn btn-p">▶ 在线观看</a>
+      </div>
+      <div class="card">
+        <h3>MS视频介绍（英文版）</h3>
+        <p>MS Mobius Strip official introduction video. Comprehensive overview of the project background, core technology, economic model and development vision.</p>
+        <div class="meta"><span class="tag t-audio">视频</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;_assets/videos/intro-en-sm.mp4&#39;)" class="btn btn-p">▶ 在线观看</a>
+      </div>
+      <div class="card">
+        <h3>🔥MS白皮书（中文版）</h3>
+        <p>全球首个「隐私公链+DEX+链游+支付+加密聊天」全栈生态。zk-STARK+环签名+混币三层加密真匿名，3秒出块3000+TPS，10亿总量恒定50%手续费回购销毁。迪拜DIFC合规资质，2026Q4主网上线。</p>
+        <div class="meta"><span class="tag t-dl">文档</span>2026-08-03</div>
+        <a href="_assets/docs/whitepaper-zh.pdf" class="btn btn-p" target="_blank">📄 查看/下载PDF</a>
+      </div>
+      <div class="card">
+        <h3>🔥MS Whitepaper (English)</h3>
+        <p>The world's first full-stack ecosystem: Privacy Public Chain + DEX + GameFi + Payment + Encrypted Chat. zk-STARK + Ring Signature + Coin Mixer triple-layer encryption. 3s block time, 3000+ TPS, 1B fixed supply with 50% fee buyback & burn. Dubai DIFC compliant.</p>
+        <div class="meta"><span class="tag t-dl">文档</span>2026-08-03</div>
+        <a href="_assets/docs/whitepaper-en.pdf" class="btn btn-p" target="_blank">📄 View/Download PDF</a>
+      </div>
+    </div>
+
+    <!-- ========== PPT ========== -->
+    <div class="sec" data-cat="ppt">
+      <div class="sec-hd">MS课件 <em>4条</em></div>
+      <div class="card">
+        <h3>MS 财富循环协议课件</h3>
+        <p>苏州线下招商会课件，详解MS莫比乌斯环财富循环模型、经济机制与收益体系。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-07-22</div>
+        <a href="_assets/docs/jiuhui-wealth-loop.pdf" class="btn btn-p" target="_blank">📄 下载PDF（7.3MB）</a>
+      </div>
+      <div class="card">
+        <h3>MS 十大核心优势深度解析</h3>
+        <p>苏州线下招商会课件，深度剖析MS十大核心竞争优势与项目护城河。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-07-22</div>
+        <a href="_assets/docs/jiuhui-10-core-advantages.pdf" class="btn btn-p" target="_blank">📄 下载PDF（6.2MB）</a>
+      </div>
+      <div class="card">
+        <h3>隐私公链的价值 — Kyson凯森</h3>
+        <p>商学院Kyson老师讲解隐私公链的核心价值、技术架构与未来前景。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-07-22 · Kyson</div>
+        <a href="_assets/docs/jiuhui-privacy-chain-value.pdf" class="btn btn-p" target="_blank">📄 下载PDF（2.5MB）</a>
+      </div>
+      <div class="card">
+        <h3>个人分享与团队打造 — Roman羅曼</h3>
+        <p>商学院羅曼老师分享个人成长路径与团队打造方法论，从邀约到裂变全流程。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-07-22 · Roman</div>
+        <a href="_assets/docs/jiuhui-personal-share-team.pdf" class="btn btn-p" target="_blank">📄 下载PDF（1.1MB）</a>
+      </div>
+    </div>
+
+    <!-- ========== Private Club PPT ========== -->
+    <div class="sec" data-cat="private">
+      <div class="sec-hd">私享会课件 <em>6条</em></div>
+      <div class="card">
+        <h3>MS 共识的力量</h3>
+        <p>讲解共识的核心价值与底层逻辑，从黄金、纸币到品牌，解析Web3时代共识如何创造价值。你不是旁观者，你是共识的创造者。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-08-20</div>
+        <a href="_assets/docs/private-consensus-power.pdf" class="btn btn-p" target="_blank">📄 下载PDF（2.6MB）</a>
+      </div>
+      <div class="card">
+        <h3>MS 新人起步指南</h3>
+        <p>新人标准化流程指南，涵盖学习定位、PPT讲解、操作流程、邀约方法全流程，帮助新人快速上手。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-08-20</div>
+        <a href="_assets/docs/private-newcomer-guide.pdf" class="btn btn-p" target="_blank">📄 下载PDF（1.4MB）</a>
+      </div>
+      <div class="card">
+        <h3>MS核心业务逻辑深度解析</h3>
+        <p>深度解析盈利宝机制（3倍出局+365天释放）、动态奖励原理、防爆跌保障协议与极端行情循环协议，掌握财富增长逻辑。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-08-20</div>
+        <a href="_assets/docs/private-core-business-logic.pdf" class="btn btn-p" target="_blank">📄 下载PDF（2.9MB）</a>
+      </div>
+      <div class="card">
+        <h3>公链的战争 — 下一个时代的入口</h3>
+        <p>从比特币仿盘到百家争鸣，公链如何改变世界。公链史、生态战、下一个入口：隐私公链与RWA的崛起。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-08-20</div>
+        <a href="_assets/docs/private-chain-war.pdf" class="btn btn-p" target="_blank">📄 下载PDF（7.2MB）</a>
+      </div>
+      <div class="card">
+        <h3>MS完整解析版</h3>
+        <p>全面解析MS隐私公链与循环协议，从价值流通方式演变看数字资产时代机遇。钱，正在换一种方式流通。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-08-20</div>
+        <a href="_assets/docs/private-full-analysis.pdf" class="btn btn-p" target="_blank">📄 下载PDF（4.5MB）</a>
+      </div>
+      <div class="card">
+        <h3>MS隐私公链五大生态价值</h3>
+        <p>从一枚资产到一套每天都有人使用的隐私价值公链。解析MS Chat、Swap、Card Game、Pay、DAO五大生态模块的持续价值。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-08-20</div>
+        <a href="_assets/docs/private-five-ecosystem-values.pdf" class="btn btn-p" target="_blank">📄 下载PDF（2.4MB）</a>
+      </div>
+    </div>
+
+    <!-- ========== Video ========== -->
+    <div class="sec" data-cat="video">
+      <div class="sec-hd">区块链发展史科普视频 <em>1条</em></div>
+      <div class="card">
+        <h3>区块链发展史科普视频</h3>
+        <p>从区块链1.0到3.0的发展脉络，帮助新人建立行业认知，理解Web3时代的底层逻辑。</p>
+        <div class="meta"><span class="tag t-video">视频</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;_assets/videos/blockchain-history-sm.mp4&#39;)" class="btn btn-p">▶ 在线观看</a>
+      </div>
+    </div>
+
+    <!-- ========== Course ========== -->
+    <div class="sec" data-cat="course">
+      <div class="sec-hd">课程录制 <em>5条</em></div>
+      <div class="card">
+        <h3>🔥Roman羅曼老师《隐私公链 财富无限》录制回放</h3>
+        <p>隐私计算正在重新定义链上资产的价值逻辑。隐私公链、财富机遇与新一轮行业趋势。</p>
+        <div class="meta"><span class="tag t-audio">课程</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;_assets/videos/course-privacy-chain-sm.mp4&#39;)" class="btn btn-p">▶ 在线观看</a>
+      </div>
+      <div class="card">
+        <h3>Kyson凯森老师《MS个人分享与团队打造》录制回放</h3>
+        <p>个人成长与团队打造展开，让自己更专业，全面了解MS。从铺垫邀约到跟进，如何打造团队、裂变团队。</p>
+        <div class="meta"><span class="tag t-audio">课程</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;_assets/videos/course-ms-team-building-sm.mp4&#39;)" class="btn btn-p">▶ 在线观看</a>
+      </div>
+      <div class="card">
+        <h3>Roman羅曼老师【走进莫比乌斯·洞悉财富先机】录制回放</h3>
+        <p>打破传统财富认知壁垒，解锁全新赛道增长逻辑。深度拆解底层盈利体系，看懂时代红利，抓住致富先机。</p>
+        <div class="meta"><span class="tag t-audio">课程</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;_assets/videos/course-mobius-wealth-sm.mp4&#39;)" class="btn btn-p">▶ 在线观看</a>
+      </div>
+      <div class="card">
+        <h3>Eric艾瑞克老师《看懂MS循环生态引擎》录制回放</h3>
+        <p>洞悉循环内核，驾驭MS生态引擎。全方位拆解MS生态循环运转原理、价值流转逻辑，帮大家理清体系架构，跳出表层认知，看懂生态长期价值。</p>
+        <div class="meta"><span class="tag t-audio">课程</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;_assets/videos/course-ms-loop-engine-sm.mp4&#39;)" class="btn btn-p">▶ 在线观看</a>
+      </div>
+      <div class="card">
+        <h3>Kyson凯森老师《加密货币：数位时代的新趋势》录制回放</h3>
+        <p>加密货币，正在成为数位时代不可忽视的新趋势。本次会议带你理解区块链逻辑、数字资产应用与新金融秩序。</p>
+        <div class="meta"><span class="tag t-audio">课程</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;_assets/videos/course-crypto-trend-sm.mp4&#39;)" class="btn btn-p">▶ 在线观看</a>
+      </div>
+    </div>
+
+    <!-- ========== Wealth Course Recordings ========== -->
+    <div class="sec" data-cat="wealth">
+      <div class="sec-hd">MS莫比乌斯财富课程录制合集 <em>视频整理中</em></div>
+      <div class="card" style="text-align:center;padding:30px 15px">
+        <div style="font-size:40px;margin-bottom:10px">🎬</div>
+        <p style="color:#6c5ce7;font-weight:600;font-size:15px;margin-bottom:6px">财富课程录制合集即将上线</p>
+        <p style="color:#999;font-size:13px;margin:0">视频正在整理中，敬请期待</p>
+      </div>
+    </div>
+
+    <!-- ========== FAQ ========== -->
+    <div class="sec" data-cat="faq">
+      <div class="sec-hd">百问百答 <em>25条 + 6张图</em></div>
+
+      <!-- Image Gallery -->
+      <div class="faq-gallery">
+        <div class="faq-gallery-title">百问百答 · 完整图片版（点击查看大图）</div>
+        <div class="faq-img-row">
+          <div class="faq-img-item" onclick="openLightbox('_assets/images/faq/faq-01.jpg')">
+            <img src="_assets/images/faq/faq-01.jpg" alt="百问百答 01">
+            <span>第 1 页</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('_assets/images/faq/faq-02.jpg')">
+            <img src="_assets/images/faq/faq-02.jpg" alt="百问百答 02">
+            <span>第 2 页</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('_assets/images/faq/faq-03.jpg')">
+            <img src="_assets/images/faq/faq-03.jpg" alt="百问百答 03">
+            <span>第 3 页</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('_assets/images/faq/faq-04.jpg')">
+            <img src="_assets/images/faq/faq-04.jpg" alt="百问百答 04">
+            <span>第 4 页</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('_assets/images/faq/faq-05.jpg')">
+            <img src="_assets/images/faq/faq-05.jpg" alt="百问百答 05">
+            <span>第 5 页</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('_assets/images/faq/faq-06.jpg')">
+            <img src="_assets/images/faq/faq-06.jpg" alt="百问百答 06">
+            <span>第 6 页</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q&A -->
+      <div class="faq-q" onclick="toggleFaq(this)">MS总流通量是多少？</div>
+      <div class="faq-a">总流通量10亿。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">MS的卡牌链游是故事还是真的有？</div>
+      <div class="faq-a">真实存在，MS的卡牌链游是建立在迪拜2027年的博彩落地的基础之上，而目前在做的所有工作都是早期为了吸引粉丝关注做的推广，为链游生态上线奠定夯实基础。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">总流通发行量10亿MS，70%在LP，30%在交互合约，为什么LP底池里不到7亿？</div>
+      <div class="faq-a">交互合约的数量是在3亿恒定，交互过程中会有部分数据误差，不会影响总量百分比。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">合约是否开源？</div>
+      <div class="faq-a">完全开源，数据可查。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">合约中是否存在增发代币权限？</div>
+      <div class="faq-a">永不存在增发代币权限。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">合约中是否存在掏底池和交互合约代币资金的权限？</div>
+      <div class="faq-a">没有权限，合约干净透明，数据可查。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">白名单可以豁免各种交易税金，目的是什么？是否存在风险？</div>
+      <div class="faq-a">创世地址自带白名单功能，只能交易手续费豁免，并无其它权限，所以没有风险。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">盈利宝以后每日领取的MS代币升值后套利是否扣盈利税？</div>
+      <div class="faq-a">盈利宝领取出来的代币不扣盈利税，但市场购买的代币如果赚钱了除去本金的盈利部分会扣。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">普通投资者如何判断合约是否安全？如何查询？</div>
+      <div class="faq-a">第一种方式通过全球最权威的AVE官方平台进行求证，第二种方式通过BSC区块链浏览器进行链上数据查询求证。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">提现手续费和盈利税续费都是13%，有什么不同？</div>
+      <div class="faq-a">提现手续费针对的是理财板块，盈利税针对的是购买代币板块。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">MS是不是拉人头的庞氏骗局？是否存在资金链断裂或没有新的资金进入，泡沫破灭？</div>
+      <div class="faq-a">MS不是拉人头的庞氏骗局，它是具有链游生态的去中心化区块链项目，有真实资本托底，可分享也可独自参与，就算没有新的资金参与，循环协议启动也会重新激活整个项目的再次恢复，如此反复，生生不息。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">MS是否存在老鼠仓？项目方有没有后门？</div>
+      <div class="faq-a">70%的MS代币在LP底池，30%的MS代币在交互池里，公开透明，无任何预留，所以不存在老鼠仓。项目方权限丢弃，无任何后门。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">MS理财板块怎么参加，收益怎么获取？</div>
+      <div class="faq-a">最低200U门槛起步，三倍出局，收益线性释放，每天可领取。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">MS有推广收益吗？</div>
+      <div class="faq-a">有，拿到官网推广链接，按照最低门槛200U成功激活账号即可分享链接给小伙伴参与成功即获得10%直推收益。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">MS放开交易后会上线其它主流交易所吗？</div>
+      <div class="faq-a">会的，只要用户达到一定体量。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">MS链游生态什么时候可以上线？</div>
+      <div class="faq-a">第二阶段开启以后，用户基数达到一定基数开启。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">为什么说MS短期干个3-5年，并且不会跑路？</div>
+      <div class="faq-a">MS公开透明且开源，规划清晰且落地，合约代码写死在区块链上，老板不碰钱，加上首创的循环协议，三个阶段全部启动十年周期，所以三到五年的生命周期是一点问题都没有的。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">投资人的本金安全吗？</div>
+      <div class="faq-a">所有投资人的钱都在自己的WEB3钱包里，参与MS的本金都在LP里，LP底池资金锁死打入黑洞，权限丢弃，安全程度100%。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">这个项目的核心竞争力是什么？</div>
+      <div class="faq-a">核心竞争力是GAMEFI的落地，MS要做GAMEFI赛道的搅局者，链游会从线上到线下赛事的举办，影响力轰动全球。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">它的赚钱效应有多大？</div>
+      <div class="faq-a">根据自己的投资策略，动静结合配合币价上涨，赚钱效应无法估量。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">币价的升值逻辑是啥？</div>
+      <div class="faq-a">理财板块的资金会源源不断的进入LP底池，当第二阶段启动，二级市场放开交易，大量用户会进场购买，机制决定MS币价格会一直上涨，以及未来生态落地对MS代币的应用需求。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">为什么说MS的底池的钱一直会有，不会归零？</div>
+      <div class="faq-a">LP底池资金锁死打入黑洞，权限丢弃，谁都拿不走，且循环协议激活后对所有投资人的资金保护自动执行，永远不会归零。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">循环协议会不会在同一周期里面触发第二次，比如说第一次触发后下单的新订单会不会继续被套牢？</div>
+      <div class="faq-a">循环协议启动后的新订单在循环协议结束后变成老订单，二次循环协议启动的前提是要先经历二次防暴跌协议的触发才会出现。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">循环协议期间，老订单停止发放收益后，如何把老订单的钱拿出来？</div>
+      <div class="faq-a">开发新的订单加速老订单的释放就可以。</div>
+
+      <div class="faq-q" onclick="toggleFaq(this)">循环协议期间，之前已经释放出来的收益但是还没有去领取过，是否能领出来？</div>
+      <div class="faq-a">可以领取出来。</div>
+    </div>
+
+    <!-- ========== Tutorial ========== -->
+    <div class="sec" data-cat="tutorial">
+      <div class="sec-hd">教程类 <em>3条</em></div>
+
+      <!-- 小狐狸下载教程 -->
+      <div class="card">
+        <h3>【小狐狸下载教程】</h3>
+        <p style="color:#666;font-size:13px;margin-bottom:10px">（下载注册好账户后设置同步微信的昵称头像，便于识别沟通）</p>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.8;font-size:14px;color:#333">
+          <p style="margin:0 0 10px"><b>1️⃣ 安卓手机下载小狐狸</b></p>
+          <p style="margin:0 0 10px">点击链接，QQ浏览器打开，按提示下载即可：<br><a href="https://fchat.vip" target="_blank" style="color:#6c5ce7">https://fchat.vip</a></p>
+          <p style="margin:0 0 10px"><b>2️⃣ 苹果手机下载小狐狸</b></p>
+          <p style="margin:0 0 10px">需要在应用商店登录海外ID，然后直接搜索 <b>Fox Chat</b> 下载即可。</p>
+          <p style="margin:0 0 6px"><b>海外ID注册教程：</b></p>
+          <p style="margin:0 0 6px">准备一个未注册过苹果ID的邮箱，一个可收验证码的手机号，地区选美国，出生年月2006年以前均可，名称任意填。</p>
+          <p style="margin:0 0 6px">国内手机号找到 +86，输入号码和验证码即可完成注册。</p>
+          <p style="margin:0 0 10px">回到 App Store，退出原本账户，登录刚才注册的海外ID，即可搜索 <b>Fox Chat</b> 下载。</p>
+          <p style="margin:0"><b>海外ID注册教程视频号：</b><br><a href="https://weixin.qq.com/sph/AmwU4CWxLT" target="_blank" style="color:#6c5ce7">https://weixin.qq.com/sph/AmwU4CWxLT</a></p>
+        </div>
+        <div class="faq-gallery" style="margin-top:10px">
+          <div class="faq-img-row">
+            <div class="faq-img-item" onclick="openLightbox('_assets/images/tutorial/foxchat-appstore.jpg')">
+              <img src="_assets/images/tutorial/foxchat-appstore.jpg" alt="FoxChat应用商店">
+              <span>App Store 截图</span>
+            </div>
+          </div>
+        </div>
+        <div class="meta"><span class="tag t-dl">教程</span>2026-08-03</div>
+      </div>
+
+      <!-- TP钱包教程 -->
+      <div class="card">
+        <h3>【MS循环协议】TP下载和创建币安链钱包地址教程</h3>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.8;font-size:14px;color:#333">
+          <p style="margin:0 0 10px"><b>安卓下载TP</b></p>
+          <p style="margin:0 0 6px">1. 提前下载好加速器（例如雷霆加速器）</p>
+          <p style="margin:0 0 6px">2. 复制TP官方网址到QQ浏览器打开：<br><a href="https://tokenpocket.pro" target="_blank" style="color:#6c5ce7">https://tokenpocket.pro</a></p>
+          <p style="margin:0 0 6px">3. 根据视频教程下载</p>
+          <p style="margin:0 0 10px">4. 下载好后开启飞行模式进行安装，安装好后再关闭飞行模式，进行钱包创建</p>
+          <p style="margin:0 0 10px"><b>苹果下载TP</b></p>
+          <p style="margin:0 0 10px">登录海外ID，应用商店搜索 TP 即可下载</p>
+          <p style="margin:0 0 10px"><b>TP里创建币安链钱包地址</b></p>
+          <p style="margin:0 0 6px">（有钱包的直接点击有并导入助记词登录）</p>
+          <p style="margin:0 0 6px">1. 新创建就点击「没有钱包」</p>
+          <p style="margin:0 0 6px">2. 设置自己的密码（可纯数字可字母数字组合，自己能记住就行，所有钱包统一使用同一个密码）</p>
+          <p style="margin:0 0 6px">3. 选择「币安智能链」，点击下一步生成助记词（务必按顺序记录好助记词，非常重要，丢失则资产不可找回）</p>
+          <p style="margin:0">4. 记录好后，按顺序输入助记词进行验证登录即可</p>
+        </div>
+        <div class="meta"><span class="tag t-video">视频</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo('_assets/videos/tutorial-tp-wallet-sm.mp4')" class="btn btn-p">▶ 在线观看</a>
+      </div>
+
+      <!-- 邀请码绑定教程 -->
+      <div class="card">
+        <h3>【MS循环协议】邀请码绑定教程</h3>
+        <p>提前准备好官网地址、推荐人邀请码、一点作为gas费的BNB</p>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.8;font-size:14px;color:#333">
+          <p style="margin:0 0 6px">1. 打开TP，点击底部「发现」，在顶部搜索框内粘贴MS官方网址：<br><a href="https://www.strip.boutique/" target="_blank" style="color:#6c5ce7">https://www.strip.boutique/</a></p>
+          <p style="margin:0 0 6px">2. 前往访问后点击右上角三横，点击右下角把英文切换中文</p>
+          <p style="margin:0 0 6px">3. 点击「社区」，点击「加入团队」</p>
+          <p style="margin:0">4. 粘贴推荐人邀请码，完成gas支付即可绑定成功</p>
+        </div>
+        <div class="meta"><span class="tag t-video">视频</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo('_assets/videos/tutorial-invite-bind-sm.mp4')" class="btn btn-p">▶ 在线观看</a>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <div id="empty" class="empty hidden">没有找到匹配的资料，试试换个关键词</div>
+</div><!-- /ct -->
+
+<div class="ft">MS Mobius Strip &copy; 2026</div>
+
+<!-- ====== Lightbox ====== -->
+<div class="lb-overlay" id="lb">
+  <span class="lb-close" onclick="closeLightbox()">&times;</span>
+  <div class="lb-zoom-wrap" id="lb-wrap">
+    <div class="lb-zoom-inner" id="lb-inner">
+      <img id="lb-img" src="" alt="" draggable="false">
+    </div>
+  </div>
+</div>
+
+<!-- ====== Video Modal ====== -->
+<div class="vd-overlay" id="vd">
+  <span class="vd-close" onclick="closeVideo()">&times;</span>
+  <div class="vd-loading" id="vd-loading">加载中…</div>
+  <video id="vd-player" src="" controls playsinline webkit-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="true" x5-video-orientation="portraint" preload="auto" style="display:none"></video>
+</div>
+
+<script>
+// ====== Category Switching ======
+function switchCat(cat, btn) {
+  var tabs = document.getElementById('tabs');
+  var buttons = tabs.getElementsByTagName('button');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].className = '';
+  }
+  btn.className = 'on';
+
+  var secs = document.getElementById('main').getElementsByClassName('sec');
+  var emptyEl = document.getElementById('empty');
+  var cnt = 0;
+  for (var j = 0; j < secs.length; j++) {
+    var s = secs[j];
+    if (cat === 'all' || s.getAttribute('data-cat') === cat) {
+      s.style.display = '';
+      cnt++;
+    } else {
+      s.style.display = 'none';
+    }
+  }
+  if (cnt === 0) {
+    emptyEl.className = 'empty';
+  } else {
+    emptyEl.className = 'empty hidden';
+  }
+}
+
+// ====== Search ======
+function doSearch() {
+  var q = document.getElementById('q').value;
+  q = q.replace(/^\s+|\s+$/g, '');
+  var secs = document.getElementById('main').getElementsByClassName('sec');
+  var emptyEl = document.getElementById('empty');
+  var clrEl = document.getElementById('clr');
+
+  if (!q) {
+    clrEl.style.display = 'none';
+    switchCat('all', document.querySelector('#tabs button'));
+    return;
+  }
+  clrEl.style.display = 'block';
+
+  var cnt = 0;
+  for (var i = 0; i < secs.length; i++) {
+    var s = secs[i];
+    var t = (s.textContent || s.innerText || '').toLowerCase();
+    if (t.indexOf(q.toLowerCase()) >= 0) {
+      s.style.display = '';
+      cnt++;
+    } else {
+      s.style.display = 'none';
+    }
+  }
+  if (cnt === 0) {
+    emptyEl.className = 'empty';
+  } else {
+    emptyEl.className = 'empty hidden';
+  }
+}
+
+function clearSearch() {
+  document.getElementById('q').value = '';
+  doSearch();
+}
+
+// ====== FAQ Accordion ======
+function toggleFaq(el) {
+  if (el.className.indexOf(' on') >= 0) {
+    el.className = el.className.replace(' on', '');
+  } else {
+    el.className = el.className + ' on';
+  }
+}
+
+// ====== Image Lightbox with Pinch Zoom ======
+var lbScale = 1;
+var lbStartDist = 0;
+var lbStartScale = 1;
+var lbTranslateX = 0;
+var lbTranslateY = 0;
+var lbBaseTX = 0;
+var lbBaseTY = 0;
+var lbSX = 0;
+var lbSY = 0;
+var lbDragging = false;
+var lbLastTap = 0;
+
+function openLightbox(src) {
+  var hiRes = src.replace('/faq/', '/faq/orig/').replace('/intro/', '/intro/orig/');
+  document.getElementById('lb-img').src = hiRes;
+  document.getElementById('lb').className = 'lb-overlay show';
+  document.body.style.overflow = 'hidden';
+  resetZoom();
+  // Bind events
+  var wrap = document.getElementById('lb-wrap');
+  wrap.addEventListener('touchstart', lbTouchStart, {passive: false});
+  wrap.addEventListener('touchmove', lbTouchMove, {passive: false});
+  wrap.addEventListener('touchend', lbTouchEnd);
+  wrap.addEventListener('click', lbClick);
+  document.getElementById('lb').addEventListener('click', lbBgClick);
+}
+
+function resetZoom() {
+  lbScale = 1;
+  lbTranslateX = 0;
+  lbTranslateY = 0;
+  applyZoom(true);
+}
+
+function applyZoom(reset) {
+  var inner = document.getElementById('lb-inner');
+  inner.className = reset ? 'lb-zoom-inner reset' : 'lb-zoom-inner';
+  inner.style.transform = 'translate(' + lbTranslateX + 'px,' + lbTranslateY + 'px) scale(' + lbScale + ')';
+}
+
+function lbBgClick(e) {
+  if (e.target === this) closeLightbox();
+}
+
+function lbClick(e) {
+  // Double-tap to zoom in/out
+  var now = Date.now();
+  if (now - lbLastTap < 300) {
+    e.preventDefault();
+    if (lbScale > 1) resetZoom();
+    else { lbScale = 2.5; lbTranslateX = 0; lbTranslateY = 0; applyZoom(false); }
+  }
+  lbLastTap = now;
+}
+
+function lbTouchStart(e) {
+  if (e.touches.length === 1) {
+    lbDragging = true;
+    lbBaseTX = lbTranslateX;
+    lbBaseTY = lbTranslateY;
+    lbSX = e.touches[0].clientX;
+    lbSY = e.touches[0].clientY;
+  } else if (e.touches.length === 2) {
+    lbDragging = false;
+    var dx = e.touches[0].clientX - e.touches[1].clientX;
+    var dy = e.touches[0].clientY - e.touches[1].clientY;
+    lbStartDist = Math.sqrt(dx * dx + dy * dy);
+    lbStartScale = lbScale;
+  }
+}
+
+function lbTouchMove(e) {
+  e.preventDefault();
+  if (e.touches.length === 2) {
+    var dx = e.touches[0].clientX - e.touches[1].clientX;
+    var dy = e.touches[0].clientY - e.touches[1].clientY;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (lbStartDist > 0) {
+      lbScale = Math.max(0.5, Math.min(5, lbStartScale * (dist / lbStartDist)));
+      applyZoom(false);
+    }
+  } else if (e.touches.length === 1 && lbDragging) {
+    lbTranslateX = lbBaseTX + (e.touches[0].clientX - lbSX);
+    lbTranslateY = lbBaseTY + (e.touches[0].clientY - lbSY);
+    applyZoom(false);
+  }
+}
+
+function lbTouchEnd(e) {
+  // Key fix: when one finger lifts from a 2-finger zoom, set up drag for the remaining finger
+  if (e.touches.length === 1) {
+    lbDragging = true;
+    lbBaseTX = lbTranslateX;
+    lbBaseTY = lbTranslateY;
+    lbSX = e.touches[0].clientX;
+    lbSY = e.touches[0].clientY;
+  } else if (e.touches.length === 0) {
+    lbDragging = false;
+  }
+}
+
+function closeLightbox() {
+  var wrap = document.getElementById('lb-wrap');
+  wrap.removeEventListener('touchstart', lbTouchStart);
+  wrap.removeEventListener('touchmove', lbTouchMove);
+  wrap.removeEventListener('touchend', lbTouchEnd);
+  wrap.removeEventListener('click', lbClick);
+  document.getElementById('lb').removeEventListener('click', lbBgClick);
+  document.getElementById('lb').className = 'lb-overlay';
+  document.getElementById('lb-img').src = '';
+  resetZoom();
+  document.body.style.overflow = '';
+}
+
+// ====== Video Player (Blob-based, bypasses Range request issue) ======
+var vdBlobUrl = null;
+
+function openVideo(src) {
+  var vd = document.getElementById('vd');
+  var player = document.getElementById('vd-player');
+  var loading = document.getElementById('vd-loading');
+
+  vd.className = 'vd-overlay show';
+  document.body.style.overflow = 'hidden';
+  loading.style.display = 'block';
+  player.style.display = 'none';
+
+  // Revoke previous blob URL to free memory
+  if (vdBlobUrl) { URL.revokeObjectURL(vdBlobUrl); vdBlobUrl = null; }
+  player.removeAttribute('src');
+
+  fetch(src)
+    .then(function(res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.blob();
+    })
+    .then(function(blob) {
+      vdBlobUrl = URL.createObjectURL(blob);
+      player.src = vdBlobUrl;
+      player.style.display = '';
+      loading.style.display = 'none';
+      player.load();
+      player.play().catch(function() {});
+    })
+    .catch(function() {
+      loading.textContent = '视频加载失败，请稍后重试';
+      loading.style.display = 'block';
+      player.style.display = 'none';
+    });
+}
+
+function closeVideo() {
+  var vd = document.getElementById('vd');
+  var player = document.getElementById('vd-player');
+  player.pause();
+  if (vdBlobUrl) { URL.revokeObjectURL(vdBlobUrl); vdBlobUrl = null; }
+  player.removeAttribute('src');
+  player.style.display = 'none';
+  player.onerror = null;
+  document.getElementById('vd-loading').style.display = 'none';
+  document.getElementById('vd-loading').textContent = '加载中…';
+  vd.className = 'vd-overlay';
+  document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>
