@@ -12,4 +12,4 @@
 7. 百问百答
 8. 教程类
 
-访问：https://xxkllove.github.io/ms-library/
+访问：https://xxkllove.github.io/mst-library/
