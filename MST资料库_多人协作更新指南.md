@@ -1,6 +1,6 @@
 # MST资料库 · 多人协作更新指南
 
-> 资料库固定网址：**https://xxkllove.github.io/ms-library/**
+> 资料库固定网址：**https://xxkllove.github.io/mst-library/**
 > 这个网址永久不变。用户A和同事B都可以在各自电脑上独立往里增删内容，所有人打开看到的都是同一个最新版本。
 
 ---
@@ -11,7 +11,7 @@
 
 | 层级 | 说明 | 谁能改 |
 |------|------|--------|
-| **内容仓库** | 存放在 GitHub 上的代码仓库 `Xxkllove/ms-library`，里面是网页文件 + 所有课件、视频 | 被授权的人（用户A + 同事B） |
+| **内容仓库** | 存放在 GitHub 上的代码仓库 `Xxkllove/mst-library`，里面是网页文件 + 所有课件、视频 | 被授权的人（用户A + 同事B） |
 | **展示网站** | GitHub 自动把仓库内容变成网站，就是上面那个固定网址 | 只读，所有人可看 |
 
 **要点：改的是仓库，网站自动更新。** 所以只要你能往仓库里写东西，网址上的内容就跟着变，链接永远不动。
@@ -53,13 +53,13 @@ AI 会自动：改网页 → 更新仓库 → 网站生效（通常1分钟内）
 ### 第4步：生成个人令牌（PAT）
 1. 电脑浏览器打开 `https://github.com/settings/tokens`
 2. 点 **Tokens (classic)** 标签 → **Generate new token (classic)**
-3. Note 填 `ms-library`；Expiration 选 **No expiration**
+3. Note 填 `mst-library`；Expiration 选 **No expiration**
 4. 权限列表勾选 **`repo`**
 5. 拉到底点 **Generate token** → 复制 `ghp_` 开头的整串
 
 ### 第5步：在自己电脑上连接
 1. 电脑安装 WorkBuddy，打开对话
-2. 把 `ghp_` 令牌发给 AI，说明：「这是我在 GitHub 上的令牌，我要更新 `Xxkllove/ms-library` 这个仓库的 MST资料库」
+2. 把 `ghp_` 令牌发给 AI，说明：「这是我在 GitHub 上的令牌，我要更新 `Xxkllove/mst-library` 这个仓库的 MST资料库」
 3. 以后直接下指令即可：**「MST资料库，往XX栏目加XX，文件在……，帮我更新并发布」**
 
 ---
@@ -70,8 +70,8 @@ AI 会自动：改网页 → 更新仓库 → 网站生效（通常1分钟内）
 
 ```
 【MST资料库更新】
-仓库：Xxkllove/ms-library
-固定网址：https://xxkllove.github.io/ms-library/
+仓库：Xxkllove/mst-library
+固定网址：https://xxkllove.github.io/mst-library/
 操作：（新增 / 删除 / 修改）
 栏目：（MST简介 / MST课件 / 私享会课件 / 区块链发展史科普视频 / 课程录制 / MST莫比乌斯财富课程录制合集 / 百问百答 / 教程类）
 标题：
