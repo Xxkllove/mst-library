@@ -461,10 +461,10 @@ body {
 <!-- ====== Header ====== -->
 <div class="hd">
   <h1>一站式了解 <b>Mobius Strip</b></h1>
-  <p class="sub">从入门到精通，MST生态篇、私享会课件、区块链科普视频、百问百答、MST操作指南，分类清晰，即点即看</p>
+  <p class="sub">从入门到精通，MST生态篇、MST招商篇、私享会课件、区块链科普视频、百问百答、MST操作指南，分类清晰，即点即看</p>
   <div class="hd-stats">
-    <span><b class="n">15</b>份资料</span>
-    <span><b class="n">6</b>大分类</span>
+    <span><b class="n">17</b>份资料</span>
+    <span><b class="n">7</b>大分类</span>
     <span><b class="n">&infin;</b>持续更新</span>
   </div>
 </div>
@@ -483,6 +483,7 @@ body {
     <button class="on" onclick="switchCat('all', this)">全部</button>
     <button onclick="switchCat('intro', this)">MST简介</button>
     <button onclick="switchCat('ppt', this)">MST生态篇</button>
+    <button onclick="switchCat('zhaoshang', this)">MST招商篇</button>
     <button onclick="switchCat('private', this)">私享会课件</button>
     <button onclick="switchCat('video', this)">区块链科普视频</button>
     <button onclick="switchCat('faq', this)">百问百答</button>
@@ -559,6 +560,17 @@ body {
       </div>
     </div>
 
+    <!-- ========== 招商篇 ========== -->
+    <div class="sec" data-cat="zhaoshang">
+      <div class="sec-hd">MST招商篇 <em>1条</em></div>
+      <div class="card">
+        <h3>MST日常招商课件（中英双语）</h3>
+        <p>日常招商讲解课件，中英双语版本，适用于面向新客户与海外伙伴的项目介绍与招商路演。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12-18 · 中英双语</div>
+        <a href="_assets/docs/ppt-zhaoshang-daily.pdf" class="btn btn-p" target="_blank">📄 下载PDF（3.3MB）</a>
+      </div>
+    </div>
+
     <!-- ========== Private Club PPT ========== -->
     <div class="sec" data-cat="private">
       <div class="sec-hd">私享会课件 <em>整理中</em></div>
@@ -582,11 +594,83 @@ body {
 
     <!-- ========== FAQ ========== -->
     <div class="sec" data-cat="faq">
-      <div class="sec-hd">百问百答 <em>整理中</em></div>
-      <div class="card" style="text-align:center;padding:30px 15px">
-        <div style="font-size:40px;margin-bottom:10px">📋</div>
-        <p style="color:#6c5ce7;font-weight:600;font-size:15px;margin-bottom:6px">百问百答内容更新中</p>
-        <p style="color:#999;font-size:13px;margin:0">新版内容整理中，敬请期待</p>
+      <div class="sec-hd">百问百答 <em>16条 · 5张图</em></div>
+
+      <div class="faq-gallery">
+        <div class="faq-gallery-title">MST百问百答 · 完整图片版（点击查看大图）</div>
+        <div class="faq-img-row">
+          <div class="faq-img-item" onclick="openLightbox('_assets/images/faq/faq-new-01.jpg')">
+            <img src="_assets/images/faq/faq-new-01.jpg" alt="MST百问百答 第1页">
+            <span>第 1 / 5 页</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('_assets/images/faq/faq-new-02.jpg')">
+            <img src="_assets/images/faq/faq-new-02.jpg" alt="MST百问百答 第2页">
+            <span>第 2 / 5 页</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('_assets/images/faq/faq-new-03.jpg')">
+            <img src="_assets/images/faq/faq-new-03.jpg" alt="MST百问百答 第3页">
+            <span>第 3 / 5 页</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('_assets/images/faq/faq-new-04.jpg')">
+            <img src="_assets/images/faq/faq-new-04.jpg" alt="MST百问百答 第4页">
+            <span>第 4 / 5 页</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('_assets/images/faq/faq-new-05.jpg')">
+            <img src="_assets/images/faq/faq-new-05.jpg" alt="MST百问百答 第5页">
+            <span>第 5 / 5 页</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-q" onclick="toggleFaq(this)">为什么有阶梯式的投资金额而且它们的出局倍数也不一样。</div>
+        <div class="faq-a">阶梯式的投资金额设计，可以对应不同的用户群体，以此精准匹配不同资金体量、流动性和风险承受能力的投资者。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">用户的理财和奖金领取的是什么？</div>
+        <div class="faq-a">领取的是MST代币，享有「保底＋翻倍」的双重空间，币价跌了可以获得更多的代币，代币价格上涨，手里的代币也会增值，赚到更多的收益。灵活自主，每天领到代币想变现随时卖出，看好后续发展可以拿到手里等待升值，选择权完全在你手上。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">直推可以小推大吗。</div>
+        <div class="faq-a">可以的，没有烧伤机制。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">手续费分红是全网加权分红吗？</div>
+        <div class="faq-a">手续费分红是自己伞下团队提现的分红。所以你的团队人数越多，你的分红就越多。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">小区业绩是除了大区以外的总和，还是以最少的计算。</div>
+        <div class="faq-a">小区业绩是除了大区以外的所有市场加起来的总和。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">可以直接在链上买MST代币吗。</div>
+        <div class="faq-a">目前还不能直接从链上购买，以后会开放。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">为什么叫防爆跌而不是不跌。</div>
+        <div class="faq-a">允许价格波动，但拒绝死亡，这才是防御的核心，逐级增加滑点，让砸盘成本越来越高并触发回购销毁机制让流通量越来越少。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">为什么释放以后，钱包里看不到。</div>
+        <div class="faq-a">需要到TP钱包资产里添加MST。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">出局的额度包含手续费在内吗？</div>
+        <div class="faq-a">出局的额度已经包含手续费在内。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">MST是不是真实的项目。</div>
+        <div class="faq-a">MST是由迪拜皇室基金投资的项目，是迪拜加密谷垂直孵化的专项项目，有真实资本托底。有去中心化交易所、卡牌链游、匿名聊天、匿名支付、去中心化治理五大生态，且匿名支付和去中心化治理两大生态已经落地。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">MST是不是拉人头的庞氏骗局，是否存在资金链断裂或没有新的资金进入，泡沫破灭。</div>
+        <div class="faq-a">可以独自参与也可以分享，就算没有新的资金参与，凭借着MST全球首创的循环协议启动也会重新激活整个项目，如此循环往复、生生不息。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">为什么账户不能正常理财和绑定关系和领取收益。</div>
+        <div class="faq-a">因为MST新合约系统升级了多重防护，导致了部分账户不能正常理财和绑定关系。按照下图4步操作重置后就能恢复正常。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">MST的Visa卡可以在线下消费了吗？</div>
+        <div class="faq-a">可以，申请虚拟卡或者实体卡后绑定微信或者支付宝就可以消费了，现在已经打通全球200多个国家的支付通道。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">MST的Visa卡手续费是多少？</div>
+        <div class="faq-a">MST的Visa卡是目前唯一没有手续费的，汇率也是实时汇率，没有任何中间费用，消费多少就是多少，在国内只有少数经销商会有小额手续费。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">动态奖励和手续费分红在哪里领取？</div>
+        <div class="faq-a">动态奖励和手续费分红是直接到账TP钱包的，可以在TP钱包首页-更多工具-交易历史里查看。</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">团队业绩达到完成了目标，应该升聘位，但为什么还是显示级别是S0？</div>
+        <div class="faq-a">因为考核标准是团队业绩＋个人理财金额，团队业绩达到了，只需补足个人理财金额就会显示你的聘位。</div>
+
       </div>
     </div>
 
