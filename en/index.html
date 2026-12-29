@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=yes">
+<title>MST Mobius Strip — Complete Resource Portal</title>
+<style>
+* { margin: 0; padding: 0; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ====== Header ====== */
+.hd {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  padding: 36px 20px 44px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hd::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(108,92,231,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hd h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+.hd h1 b {
+  color: #00cec9;
+  font-weight: 800;
+}
+.hd .sub {
+  color: rgba(255,255,255,0.65);
+  font-size: 14px;
+  max-width: 500px;
+  margin: 0 auto 22px;
+  position: relative;
+  z-index: 1;
+}
+.hd-stats {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  position: relative;
+  z-index: 1;
+}
+.hd-stats > span {
+  padding: 0 18px;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.hd-stats > span:last-child { border-right: none; }
+.hd-stats .n {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  display: block;
+  line-height: 1.2;
+}
+
+/* ====== Container ====== */
+.ct {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ====== Search ====== */
+.srch {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+}
+.srch input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 15px;
+  padding: 6px 0;
+  background: transparent;
+}
+.srch .clr-btn {
+  cursor: pointer;
+  font-size: 20px;
+  color: #bbb;
+  padding: 4px 0 4px 10px;
+  display: none;
+}
+
+/* ====== Category Tabs ====== */
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.cat-tabs button {
+  border: 1px solid #d0d5dd;
+  background: #fff;
+  color: #555;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin: 0 6px 8px 0;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cat-tabs button.on {
+  background: #6c5ce7;
+  color: #fff;
+  border-color: #6c5ce7;
+  box-shadow: 0 2px 8px rgba(108,92,231,0.3);
+}
+
+/* ====== Section ====== */
+.sec {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.sec-hd {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #6c5ce7;
+  display: flex;
+  align-items: baseline;
+}
+.sec-hd em {
+  font-size: 12px;
+  color: #999;
+  font-weight: 400;
+  margin-left: 8px;
+  font-style: normal;
+}
+
+/* ====== Card ====== */
+.card {
+  border: 1px solid #f0f0f0;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: #fafbfc;
+}
+.card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #222;
+}
+.card p {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+.card .meta {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+.card .tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  margin-right: 8px;
+}
+.t-ppt  { background: #ede9fe; color: #7c3aed; }
+.t-video{ background: #fce7f3; color: #db2777; }
+.t-doc  { background: #dbeafe; color: #2563eb; }
+.t-audio{ background: #fef3c7; color: #d97706; }
+.t-img  { background: #e0e7ff; color: #4f46e5; }
+.t-dl   { background: #d1fae5; color: #059669; }
+
+/* ====== Buttons ====== */
+.btn {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 4px;
+  margin-right: 6px;
+  border: none;
+}
+.btn-p {
+  background: #6c5ce7;
+  color: #fff;
+}
+.btn-s {
+  background: #f0f0f0;
+  color: #555;
+}
+
+/* ====== FAQ ====== */
+.faq-banner {
+  background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: #6c5ce7;
+  font-weight: 500;
+}
+.faq-banner a {
+  color: #6c5ce7;
+  text-decoration: underline;
+}
+
+/* FAQ image gallery */
+.faq-gallery {
+  margin-bottom: 16px;
+}
+.faq-gallery-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 10px;
+}
+.faq-img-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -4px;
+}
+.faq-img-item {
+  width: calc(33.33% - 8px);
+  margin: 0 4px 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  cursor: pointer;
+  background: #f5f5f5;
+  -webkit-tap-highlight-color: transparent;
+}
+.faq-img-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.faq-img-item span {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  padding: 6px 0;
+}
+
+/* FAQ Q&A */
+.faq-q {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 0 13px 22px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  color: #333;
+}
+.faq-q::before {
+  content: '▶';
+  position: absolute;
+  left: 0;
+  top: 13px;
+  color: #6c5ce7;
+  font-size: 10px;
+  transition: transform 0.2s;
+  line-height: 1.5;
+}
+.faq-q.on {
+  color: #6c5ce7;
+}
+.faq-q.on::before {
+  content: '▼';
+  font-size: 10px;
+}
+.faq-a {
+  color: #666;
+  font-size: 14px;
+  padding: 10px 0 14px 22px;
+  display: none;
+  line-height: 1.75;
+}
+.faq-q.on + .faq-a {
+  display: block;
+}
+
+/* ====== Lightbox ====== */
+.lb-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.97);
+  z-index: 9999;
+  overflow: hidden;
+  touch-action: none;
+}
+.lb-overlay.show {
+  display: block;
+}
+.lb-zoom-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.lb-zoom-inner {
+  transform-origin: 0 0;
+  transition: transform 0.1s ease-out;
+}
+.lb-zoom-inner.reset {
+  transition: transform 0.3s ease-out;
+}
+.lb-overlay img {
+  display: block;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+}
+.lb-overlay .lb-close {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  color: #fff;
+  font-size: 32px;
+  font-weight: bold;
+  z-index: 10001;
+  cursor: pointer;
+  background: rgba(0,0,0,0.5);
+  width: 40px;
+  height: 40px;
+  line-height: 38px;
+  text-align: center;
+  border-radius: 50%;
+}
+.vd-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9998;
+  justify-content: center;
+  align-items: center;
+}
+.vd-overlay.show {
+  display: flex;
+}
+.vd-overlay video {
+  max-width: 98%;
+  max-height: 85%;
+  border-radius: 6px;
+  outline: none;
+}
+.vd-overlay .vd-close {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  color: #fff;
+  font-size: 32px;
+  font-weight: bold;
+  z-index: 10001;
+  cursor: pointer;
+  background: rgba(0,0,0,0.5);
+  width: 40px;
+  height: 40px;
+  line-height: 38px;
+  text-align: center;
+  border-radius: 50%;
+}
+.vd-loading {
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  padding: 20px;
+}
+.lb-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 22px;
+  line-height: 36px;
+  text-align: center;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ====== States ====== */
+.empty {
+  text-align: center;
+  padding: 50px 20px;
+  color: #999;
+  font-size: 14px;
+}
+.hidden {
+  display: none !important;
+}
+.ft {
+  text-align: center;
+  padding: 24px 20px;
+  color: #bbb;
+  font-size: 12px;
+}
+</style>
+<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'697341e774294ab49f2877999bc2d712'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+
+<!-- ====== Header ====== -->
+<div class="hd">
+  <h1>Everything About <b>Mobius Strip</b></h1>
+  <p class="sub">From beginner to expert — Mobius Ecosystem, Mobius Business, Mobius Team, Blockchain Videos, Blockchain Knowledge, FAQ, Mobius How-To Tutorials, and MS Marketing Library. Clearly categorized, click to view.</p>
+  <div class="hd-stats">
+    <span><b class="n">29</b> Resources</span>
+    <span><b class="n">9</b> Categories</span>
+    <span><b class="n">&infin;</b> Continuously Updated</span>
+  </div>
+</div>
+
+<!-- ====== Main ====== -->
+<div class="ct">
+
+  <!-- Search -->
+  <div class="srch">
+    <input id="q" type="text" placeholder="Search resources..." onkeyup="doSearch()">
+    <span id="clr" class="clr-btn" onclick="clearSearch()">&times;</span>
+  </div>
+
+  <!-- Category Tabs -->
+  <div class="cat-tabs" id="tabs">
+    <button class="on" onclick="switchCat('all', this)">All</button>
+    <button onclick="switchCat('intro', this)">Mobius Intro</button>
+    <button onclick="switchCat('ppt', this)">Mobius Ecosystem</button>
+    <button onclick="switchCat('zhaoshang', this)">Mobius Business</button>
+    <button onclick="switchCat('private', this)">Mobius Team</button>
+    <button onclick="switchCat('video', this)">Blockchain Videos</button>
+    <button onclick="switchCat('chain', this)">Blockchain Knowledge</button>
+    <button onclick="switchCat('faq', this)">FAQ</button>
+    <button onclick="switchCat('tutorial', this)">Mobius How-To Tutorials</button>
+    <button onclick="switchCat('market', this)">MS Marketing Library</button>
+  </div>
+
+  <div id="main">
+
+    <div class="sec" data-cat="intro">
+      <div class="sec-hd">Mobius Intro <em>2 Videos</em></div>
+
+      <!-- Videos -->
+      <div class="card">
+        <h3>MST Introduction Video (Chinese)</h3>
+        <p>Official introduction video of the MST Mobius Strip project — a comprehensive overview of the project background, core technology, economic model, and development vision.</p>
+        <div class="meta"><span class="tag t-audio">Video</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/intro-zh-sm.mp4&#39;)" class="btn btn-p">▶ Watch Now</a>
+      </div>
+      <div class="card">
+        <h3>MST Introduction Video (English)</h3>
+        <p>MST Mobius Strip official introduction video. Comprehensive overview of the project background, core technology, economic model and development vision.</p>
+        <div class="meta"><span class="tag t-audio">Video</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/intro-en-sm.mp4&#39;)" class="btn btn-p">▶ Watch Now</a>
+      </div>
+    </div>
+
+    <!-- ========== PPT ========== -->
+    <div class="sec" data-cat="ppt">
+      <div class="sec-hd">Mobius Ecosystem <em>3 Items</em></div>
+      <div class="card">
+        <h3>MS Ecosystem · Crypto U Card — MS Visa</h3>
+        <p>Courseware on the MS Ecosystem Crypto U Card (Visa), covering how to apply for, bind, and use the crypto Visa card within the ecosystem.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/ppt-visa-card.pdf" class="btn btn-p" target="_blank">📄 Download PDF (2.8MB)</a>
+      </div>
+      <div class="card">
+        <h3>MS Ecosystem · Encrypted Chat — MS Chat</h3>
+        <p>Courseware on MS Ecosystem Encrypted Chat, introducing the features and use of the privacy messaging tool MS Chat.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/ppt-chat.pdf" class="btn btn-p" target="_blank">📄 Download PDF (1.2MB)</a>
+      </div>
+      <div class="card">
+        <h3>MS Ecosystem · Chain Game — MS Game</h3>
+        <p>Courseware on MS Ecosystem Chain Game, introducing the gameplay and ecosystem value of the card game MS Game.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/ppt-game.pdf" class="btn btn-p" target="_blank">📄 Download PDF (826KB)</a>
+      </div>
+    </div>
+
+    <div class="sec" data-cat="zhaoshang">
+      <div class="sec-hd">Mobius Business <em>1 Item</em></div>
+      <div class="card">
+        <h3>Mobius Strip Business Book</h3>
+        <p>Mobius Strip business plan, systematically explaining the business model, ecosystem layout, and development roadmap.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/business-book.pdf" class="btn btn-p" target="_blank">📄 Download PDF (3.2MB)</a>
+      </div>
+    </div>
+
+    <!-- ========== Private Club PPT ========== -->
+    <div class="sec" data-cat="private">
+      <div class="sec-hd">Mobius Team <em>1 Item</em></div>
+      <div class="card">
+        <h3>The Power of Consensus</h3>
+        <p>Team courseware on "The Power of Consensus," supporting team building and shared understanding.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/team-consensus-power.pdf" class="btn btn-p" target="_blank">📄 Download PDF (3.4MB)</a>
+      </div>
+    </div>
+
+    <!-- ========== Video ========== -->
+    <div class="sec" data-cat="video">
+      <div class="sec-hd">Blockchain Videos <em>1 Item</em></div>
+      <div class="card">
+        <h3>The History of Blockchain (Video)</h3>
+        <p>The evolution from Blockchain 1.0 to 3.0, helping newcomers build industry awareness and understand the underlying logic of the Web3 era.</p>
+        <div class="meta"><span class="tag t-video">Video</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/blockchain-history-sm.mp4&#39;)" class="btn btn-p">▶ Watch Now</a>
+      </div>
+    </div>
+
+    <!-- ========== Blockchain Knowledge ========== -->
+    <div class="sec" data-cat="chain">
+      <div class="sec-hd">Blockchain Knowledge <em>1 Item</em></div>
+      <div class="card">
+        <h3>History of Blockchain & Public Chains</h3>
+        <p>A systematic overview of the development of blockchain and public chains, helping newcomers build industry awareness and foundational understanding.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/chain-public-chain-history.pdf" class="btn btn-p" target="_blank">📄 Download PDF (6.4MB)</a>
+      </div>
+    </div>
+
+
+    <!-- ========== FAQ ========== -->
+    <div class="sec" data-cat="faq">
+      <div class="sec-hd">FAQ <em>18 Q&As · 6 Images</em></div>
+
+      <div class="faq-gallery">
+        <div class="faq-gallery-title">MST FAQ · Full Image Version (Click to Enlarge)</div>
+        <div class="faq-img-row">
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-01.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-01.jpg" alt="MSTFAQ Page 1">
+            <span>Page 1 / 6</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-02.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-02.jpg" alt="MSTFAQ Page 2">
+            <span>Page 2 / 6</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-03.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-03.jpg" alt="MSTFAQ Page 3">
+            <span>Page 3 / 6</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-04.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-04.jpg" alt="MSTFAQ Page 4">
+            <span>Page 4 / 6</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-05.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-05.jpg" alt="MSTFAQ Page 5">
+            <span>Page 5 / 6</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-06.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-06.jpg" alt="MSTFAQ Page 6">
+            <span>Page 6 / 6</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-q" onclick="toggleFaq(this)">Why are there tiered investment amounts with different exit multiples?</div>
+        <div class="faq-a">The tiered investment structure caters to different user groups, precisely matching investors with varying capital sizes, liquidity needs, and risk tolerance.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">What do users receive from yield and bonuses?</div>
+        <div class="faq-a">You receive MST tokens, enjoying a dual upside of "floor protection + doubling." When the price drops, you earn more tokens; when the price rises, your holdings increase in value for greater returns. It is flexible: sell anytime to cash out daily rewards, or hold for potential appreciation. The choice is entirely yours.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Can a smaller downline bring in a larger referral?</div>
+        <div class="faq-a">Yes, there is no "burn" (downgrade) mechanism.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Is the transaction fee dividend a network-wide weighted distribution?</div>
+        <div class="faq-a">The fee dividend is based on withdrawals from your own downline team. The larger your team, the more dividends you earn.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Is the "small leg" volume the sum excluding the big leg, or the smaller of the two?</div>
+        <div class="faq-a">The small-leg volume is the sum of all markets excluding the big leg.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Can I buy MST tokens directly on-chain?</div>
+        <div class="faq-a">Not yet; on-chain purchase will be opened in the future.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Why is it called "crash-resistant" rather than "never falls"?</div>
+        <div class="faq-a">Price fluctuation is allowed, but collapse is rejected — that is the core of the defense. Slippage increases step by step, raising the cost of dumping, and triggers buyback-and-burn mechanisms that steadily reduce circulating supply.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Why can't I see the tokens in my wallet after they are released?</div>
+        <div class="faq-a">You need to add MST to the assets list in your TP Wallet.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Does the exit amount include the transaction fee?</div>
+        <div class="faq-a">Yes, the exit amount already includes the fee.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Is MST a genuine project?</div>
+        <div class="faq-a">MST is backed by a Dubai royal family fund and is a dedicated project incubated by Dubai Crypto Valley, with real capital support. It comprises five ecosystem pillars — a decentralized exchange, a card chain game, anonymous chat, anonymous payments, and decentralized governance — with anonymous payments and decentralized governance already live.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Is MST a Ponzi scheme reliant on recruitment, and could it collapse from a funding shortage or lack of new capital?</div>
+        <div class="faq-a">You can participate on your own or share with others. Even without new capital, MST's world-first circular protocol can reactivate the entire project, sustaining an endless, self-renewing cycle.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Why can't my account yield, bind referrals, or claim rewards normally?</div>
+        <div class="faq-a">MST's new contract system upgraded with multiple security protections, which may prevent some accounts from yielding or binding referrals normally. Follow the 4-step reset below to restore normal operation.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Can the MST Visa card be used for offline (in-store) purchases?</div>
+        <div class="faq-a">Yes. After applying for a virtual or physical card and binding it to WeChat Pay or Alipay, you can spend directly. Payment channels are now open in over 200 countries worldwide.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">What are the fees on the MST Visa card?</div>
+        <div class="faq-a">The MST Visa card is currently the only one with no transaction fee. It uses real-time exchange rates with no intermediary charges — you pay exactly what you spend. Only a few domestic dealers may charge a small fee.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Where do I claim dynamic rewards and fee dividends?</div>
+        <div class="faq-a">Dynamic rewards and fee dividends are credited directly to your TP Wallet. View them under TP Wallet Home → More Tools → Transaction History.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">My team hit the target and should be promoted, but why does my level still show S0?</div>
+        <div class="faq-a">Evaluation is based on team volume + personal yield amount. Once team volume is met, simply top up your personal amount and your rank will be displayed.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">Can I now top up MST directly into a virtual or physical card to spend?</div>
+        <div class="faq-a">It is currently in the application process; direct use will be available in the future.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">I've bound the Visa physical card in MS, but when binding it to WeChat Pay it says overseas cards are not supported, and it also fails on POS terminals.</div>
+        <div class="faq-a">Due to regulatory controls in China, offline payments and cash withdrawals are temporarily restricted! Only online spending is available domestically! Visa's latest standards list domestic use under a yellow warning.</div>
+
+      </div>
+    </div>
+
+    <!-- ========== Tutorial ========== -->
+    <div class="sec" data-cat="tutorial">
+      <div class="sec-hd">Mobius How-To Tutorials <em>Coming Soon</em></div>
+
+      <div class="card">
+        <h3>Mobius Ecosystem Operation Guide (Courseware)</h3>
+        <p>Complete courseware for the Mobius Ecosystem Operation Guide, compiling workflows and step-by-step instructions for every ecosystem module.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/tutorial-ecosystem-guide.pdf" class="btn btn-p" target="_blank">📄 Download PDF (9.0MB)</a>
+      </div>
+
+      <div class="card">
+        <h3>[Fox Chat Download Tutorial]</h3>
+        <p style="color:#666;font-size:13px;margin-bottom:10px">(After downloading and registering, set your nickname and avatar to sync with WeChat for easier identification and communication)</p>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.8;font-size:14px;color:#333">
+          <p style="margin:0 0 10px"><b>1️⃣ Download Fox Chat on Android</b></p>
+          <p style="margin:0 0 10px">Open the link in QQ Browser and follow the prompts to download:<br><a href="https://fchat.vip" target="_blank" style="color:#6c5ce7">https://fchat.vip</a></p>
+          <p style="margin:0 0 10px"><b>2️⃣ Download Fox Chat on iPhone</b></p>
+          <p style="margin:0 0 10px">Sign in with an overseas Apple ID in the App Store, then search <b>Fox Chat</b> and download.</p>
+          <p style="margin:0 0 6px"><b>Overseas Apple ID Registration Guide:</b></p>
+          <p style="margin:0 0 6px">Prepare an email not registered with an Apple ID and a phone number that can receive SMS codes. Select United States as the region, any birth date before 2006, and any name.</p>
+          <p style="margin:0 0 6px">For a mainland China number, select +86, enter the number and verification code to complete registration.</p>
+          <p style="margin:0 0 10px">Return to the App Store, sign out of your current account, sign in with the overseas ID you just created, then search <b>Fox Chat</b> to download.</p>
+          <p style="margin:0"><b>Overseas ID Registration Video Channel:</b><br><a href="https://weixin.qq.com/sph/AmwU4CWxLT" target="_blank" style="color:#6c5ce7">https://weixin.qq.com/sph/AmwU4CWxLT</a></p>
+        </div>
+        <p style="color:#666;font-size:13px;margin:14px 0 6px">📱 <b>Download Guide for All Phone Models 🦊</b></p>
+        <p style="color:#666;font-size:13px;margin:14px 0 6px">🔓 <b>Cannot copy content in Fox Chat? Enable Permission:</b> If messages or links in Fox Chat cannot be copied, go to: Phone Settings → Privacy & Security → Other Permissions → Read Clipboard → select the Foxchat app → Allow.</p>
+        <div class="faq-gallery" style="margin-top:10px">
+          <div class="faq-img-row">
+            <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/tutorial/foxchat-appstore.jpg')">
+              <img src="/mst-library/_assets/images/tutorial/foxchat-appstore.jpg" alt="FoxChat App Store">
+              <span>App Store Screenshot</span>
+            </div>
+            <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/tutorial/foxchat-all-phones.jpg')">
+              <img src="/mst-library/_assets/images/tutorial/foxchat-all-phones.jpg" alt="Download Guide for All Models">
+              <span>Download Guide for All Models</span>
+            </div>
+            <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/tutorial/foxchat-copy-permission.jpg')">
+              <img src="/mst-library/_assets/images/tutorial/foxchat-copy-permission.jpg" alt="Enable Copy Permission Guide">
+              <span>Enable Copy Permission Guide</span>
+            </div>
+          </div>
+        </div>
+        <div class="meta"><span class="tag t-dl">Tutorial</span>2026-08-03</div>
+      </div>
+
+      <div class="card">
+        <h3>TP Wallet Download & BNB Smart Chain Address Setup Tutorial</h3>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.8;font-size:14px;color:#333">
+          <p style="margin:0 0 10px"><b>Download TP on Android</b></p>
+          <p style="margin:0 0 6px">1. Install a VPN/accelerator in advance (e.g. Thunder Accelerator)</p>
+          <p style="margin:0 0 6px">2. Copy the official TP URL and open it in QQ Browser:<br><a href="https://tokenpocket.pro" target="_blank" style="color:#6c5ce7">https://tokenpocket.pro</a></p>
+          <p style="margin:0 0 6px">3. Download following the video tutorial</p>
+          <p style="margin:0 0 10px">4. Enable airplane mode to install; after installation, turn off airplane mode and create your wallet</p>
+          <p style="margin:0 0 10px"><b>Download TP on iPhone</b></p>
+          <p style="margin:0 0 10px">Sign in with your overseas ID and search TP in the App Store to download</p>
+          <p style="margin:0 0 10px"><b>Create a BNB Smart Chain Wallet Address in TP</b></p>
+          <p style="margin:0 0 6px">(If you already have a wallet, tap "I Have One" and import with your seed phrase)</p>
+          <p style="margin:0 0 6px">1. For a new wallet, tap "No Wallet"</p>
+          <p style="margin:0 0 6px">2. Set your password (numbers only or alphanumeric, anything you can remember; use the same password for all wallets)</p>
+          <p style="margin:0 0 6px">3. Select "BNB Smart Chain," tap Next to generate the seed phrase (write it down in order — critically important, as lost seed phrases cannot recover assets)</p>
+          <p style="margin:0">4. After writing it down, enter the seed phrase in order to verify and log in</p>
+        </div>
+        <div class="meta"><span class="tag t-video">Video</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-tp-wallet-sm.mp4')" class="btn btn-p">▶ Watch Now</a>
+      </div>
+
+      <div class="card">
+        <h3>MST Referral Binding Tutorial</h3>
+        <p>Prepare the official website URL, your referrer's invitation code, and a small amount of BNB for gas fees</p>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.8;font-size:14px;color:#333">
+          <p style="margin:0 0 6px">1. Open TP, tap "Discover" at the bottom, and paste the official MST URL into the top search bar:<br><a href="https://www.msapp.net" target="_blank" style="color:#6c5ce7">https://www.msapp.net</a></p>
+          <p style="margin:0 0 6px">2. After opening the site, tap the menu icon at the top right and switch the language at the bottom right</p>
+          <p style="margin:0 0 6px">3. Tap "Community," then tap "Join Team"</p>
+          <p style="margin:0">4. Paste the referrer's invitation code and complete the gas payment to bind successfully</p>
+        </div>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12-16</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-bind-relation.mp4')" class="btn btn-p">▶ Watch Now</a>
+      </div>
+
+      <div class="card">
+        <h3>Claiming & Cashing Out Rewards (Add MST to Wallet & Swap to USDT)</h3>
+        <p>✅ Add MST to wallet　✅ Swap MST to USDT　✅ Clear steps, easy to follow — great for newcomers and a quick refresher for existing users.</p>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12-13</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-wallet-add-usdt.mp4')" class="btn btn-p">▶ Watch Now</a>
+      </div>
+
+      <div class="card">
+        <h3>Reset Tutorial: Unable to Yield, Bind, or Claim Rewards</h3>
+        <p>MST's new contract system has multiple security protections; some upgraded/authorized wallet accounts may be unable to yield, bind referrals, or claim rewards normally. Follow the steps below to reset and restore normal operation.</p>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.9;font-size:14px;color:#333">
+          <p style="margin:0 0 6px">1️⃣ Open your wallet and tap the three dots at the top right</p>
+          <p style="margin:0 0 6px">2️⃣ Tap "Advanced Mode"</p>
+          <p style="margin:0 0 6px">3️⃣ Tap "Smart Wallet Management"</p>
+          <p style="margin:0">4️⃣ Tap "Reset" to resume yielding, binding referrals, and claiming rewards (if any are claimable)</p>
+        </div>
+        <div class="faq-gallery" style="margin-top:10px">
+          <div class="faq-img-row">
+            <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/tutorial/tutorial-reset-steps.jpg')">
+              <img src="/mst-library/_assets/images/tutorial/tutorial-reset-steps.jpg" alt="Reset Tutorial Steps">
+              <span>Reset Steps Screenshot</span>
+            </div>
+          </div>
+        </div>
+        <div class="meta"><span class="tag t-dl">Guide</span>2026-12-13</div>
+      </div>
+
+      <div class="card">
+        <h3>MST Order Lookup Guide</h3>
+        <p>Follow the video to check MST order status and details.</p>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12-13</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-order-query.mp4')" class="btn btn-p">▶ Watch Now</a>
+      </div>
+
+      <div class="card">
+        <h3>Bind Visa Physical Card Tutorial</h3>
+        <p>Follow the video to bind your physical Visa card.</p>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12-13</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-visa-physical-bind.mp4')" class="btn btn-p">▶ Watch Now</a>
+      </div>
+
+      <div class="card">
+        <h3>Apply for Visa Virtual Card Tutorial</h3>
+        <p>Follow the video to apply for and activate your virtual Visa card.</p>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12-16</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-visa-virtual.mp4')" class="btn btn-p">▶ Watch Now</a>
+      </div>
+
+      <div class="card">
+        <h3>Bind Visa Card to WeChat Pay Tutorial</h3>
+        <p>Follow the video to bind your Visa card to WeChat Pay; once bound, you can use it directly in WeChat.</p>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12-29</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-wechat-bind-visa.mp4')" class="btn btn-p">▶ Watch Now</a>
+      </div>
+
+      <div class="card">
+        <h3>MST Deposit & Withdrawal Tutorial</h3>
+        <p>Follow the video for the MST deposit and withdrawal process.</p>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12-29</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-deposit-withdraw.mp4')" class="btn btn-p">▶ Watch Now</a>
+      </div>
+    </div>
+
+    <!-- ========== MS Marketing Library ========== -->
+    <div class="sec" data-cat="market">
+      <div class="sec-hd">MS Marketing Library <em>7 Items</em></div>
+      <div style="font-size:14px;font-weight:700;color:#6c5ce7;margin:16px 0 8px;padding-left:8px;border-left:3px solid #6c5ce7">Consensus Conference</div>
+      <div class="card">
+        <h3>Consensus Conference · 01</h3>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-consensus-1.mp4&#39;)" class="btn btn-p">▶ Watch Now</a>
+      </div>
+      <div class="card">
+        <h3>Consensus Conference · 02</h3>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-consensus-2.mp4&#39;)" class="btn btn-p">▶ Watch Now</a>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:#6c5ce7;margin:16px 0 8px;padding-left:8px;border-left:3px solid #6c5ce7">Daily Outreach</div>
+      <div class="card">
+        <h3>Daily Outreach · 01</h3>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-preach-1.mp4&#39;)" class="btn btn-p">▶ Watch Now</a>
+      </div>
+      <div class="card">
+        <h3>Daily Outreach · 02 (Overseas)</h3>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12-29</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-preach-2-overseas.mp4&#39;)" class="btn btn-p">▶ Watch Now</a>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:#6c5ce7;margin:16px 0 8px;padding-left:8px;border-left:3px solid #6c5ce7">Deposit Highlights</div>
+      <div class="card">
+        <h3>Deposit Highlights · 01</h3>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-deposit-1.mp4&#39;)" class="btn btn-p">▶ Watch Now</a>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:#6c5ce7;margin:16px 0 8px;padding-left:8px;border-left:3px solid #6c5ce7">Gala Dinner</div>
+      <div class="card">
+        <h3>Gala Dinner · 01</h3>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-party-1.mp4&#39;)" class="btn btn-p">▶ Watch Now</a>
+      </div>
+      <div class="card">
+        <h3>Gala Dinner · 02</h3>
+        <div class="meta"><span class="tag t-video">Video</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-party-2.mp4&#39;)" class="btn btn-p">▶ Watch Now</a>
+      </div>
+    </div>
+
+
+  </div><!-- /main -->
+
+  <div id="empty" class="empty hidden">No matching resources found. Try a different keyword.</div>
+</div><!-- /ct -->
+
+<div class="ft">MST Mobius Strip &copy; 2026</div>
+
+<!-- ====== Lightbox ====== -->
+<div class="lb-overlay" id="lb">
+  <span class="lb-close" onclick="closeLightbox()">&times;</span>
+  <div class="lb-zoom-wrap" id="lb-wrap">
+    <div class="lb-zoom-inner" id="lb-inner">
+      <img id="lb-img" src="" alt="" draggable="false">
+    </div>
+  </div>
+</div>
+
+<!-- ====== Video Modal ====== -->
+<div class="vd-overlay" id="vd">
+  <span class="vd-close" onclick="closeVideo()">&times;</span>
+  <div class="vd-loading" id="vd-loading">Loading…</div>
+  <video id="vd-player" src="" controls playsinline webkit-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="true" x5-video-orientation="portraint" preload="auto" style="display:none"></video>
+</div>
+
+<script>
+// ====== Category Switching ======
+function switchCat(cat, btn) {
+  var tabs = document.getElementById('tabs');
+  var buttons = tabs.getElementsByTagName('button');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].className = '';
+  }
+  btn.className = 'on';
+
+  var secs = document.getElementById('main').getElementsByClassName('sec');
+  var emptyEl = document.getElementById('empty');
+  var cnt = 0;
+  for (var j = 0; j < secs.length; j++) {
+    var s = secs[j];
+    if (cat === 'all' || s.getAttribute('data-cat') === cat) {
+      s.style.display = '';
+      cnt++;
+    } else {
+      s.style.display = 'none';
+    }
+  }
+  if (cnt === 0) {
+    emptyEl.className = 'empty';
+  } else {
+    emptyEl.className = 'empty hidden';
+  }
+}
+
+// ====== Search ======
+function doSearch() {
+  var q = document.getElementById('q').value;
+  q = q.replace(/^\s+|\s+$/g, '');
+  var secs = document.getElementById('main').getElementsByClassName('sec');
+  var emptyEl = document.getElementById('empty');
+  var clrEl = document.getElementById('clr');
+
+  if (!q) {
+    clrEl.style.display = 'none';
+    switchCat('all', document.querySelector('#tabs button'));
+    return;
+  }
+  clrEl.style.display = 'block';
+
+  var cnt = 0;
+  for (var i = 0; i < secs.length; i++) {
+    var s = secs[i];
+    var t = (s.textContent || s.innerText || '').toLowerCase();
+    if (t.indexOf(q.toLowerCase()) >= 0) {
+      s.style.display = '';
+      cnt++;
+    } else {
+      s.style.display = 'none';
+    }
+  }
+  if (cnt === 0) {
+    emptyEl.className = 'empty';
+  } else {
+    emptyEl.className = 'empty hidden';
+  }
+}
+
+function clearSearch() {
+  document.getElementById('q').value = '';
+  doSearch();
+}
+
+// ====== FAQ Accordion ======
+function toggleFaq(el) {
+  if (el.className.indexOf(' on') >= 0) {
+    el.className = el.className.replace(' on', '');
+  } else {
+    el.className = el.className + ' on';
+  }
+}
+
+// ====== Image Lightbox with Pinch Zoom ======
+var lbScale = 1;
+var lbStartDist = 0;
+var lbStartScale = 1;
+var lbTranslateX = 0;
+var lbTranslateY = 0;
+var lbBaseTX = 0;
+var lbBaseTY = 0;
+var lbSX = 0;
+var lbSY = 0;
+var lbDragging = false;
+var lbLastTap = 0;
+
+function openLightbox(src) {
+  var hiRes = src.replace('/faq/', '/faq/orig/').replace('/intro/', '/intro/orig/');
+  document.getElementById('lb-img').src = hiRes;
+  document.getElementById('lb').className = 'lb-overlay show';
+  document.body.style.overflow = 'hidden';
+  resetZoom();
+  // Bind events
+  var wrap = document.getElementById('lb-wrap');
+  wrap.addEventListener('touchstart', lbTouchStart, {passive: false});
+  wrap.addEventListener('touchmove', lbTouchMove, {passive: false});
+  wrap.addEventListener('touchend', lbTouchEnd);
+  wrap.addEventListener('click', lbClick);
+  document.getElementById('lb').addEventListener('click', lbBgClick);
+}
+
+function resetZoom() {
+  lbScale = 1;
+  lbTranslateX = 0;
+  lbTranslateY = 0;
+  applyZoom(true);
+}
+
+function applyZoom(reset) {
+  var inner = document.getElementById('lb-inner');
+  inner.className = reset ? 'lb-zoom-inner reset' : 'lb-zoom-inner';
+  inner.style.transform = 'translate(' + lbTranslateX + 'px,' + lbTranslateY + 'px) scale(' + lbScale + ')';
+}
+
+function lbBgClick(e) {
+  if (e.target === this) closeLightbox();
+}
+
+function lbClick(e) {
+  // Double-tap to zoom in/out
+  var now = Date.now();
+  if (now - lbLastTap < 300) {
+    e.preventDefault();
+    if (lbScale > 1) resetZoom();
+    else { lbScale = 2.5; lbTranslateX = 0; lbTranslateY = 0; applyZoom(false); }
+  }
+  lbLastTap = now;
+}
+
+function lbTouchStart(e) {
+  if (e.touches.length === 1) {
+    lbDragging = true;
+    lbBaseTX = lbTranslateX;
+    lbBaseTY = lbTranslateY;
+    lbSX = e.touches[0].clientX;
+    lbSY = e.touches[0].clientY;
+  } else if (e.touches.length === 2) {
+    lbDragging = false;
+    var dx = e.touches[0].clientX - e.touches[1].clientX;
+    var dy = e.touches[0].clientY - e.touches[1].clientY;
+    lbStartDist = Math.sqrt(dx * dx + dy * dy);
+    lbStartScale = lbScale;
+  }
+}
+
+function lbTouchMove(e) {
+  e.preventDefault();
+  if (e.touches.length === 2) {
+    var dx = e.touches[0].clientX - e.touches[1].clientX;
+    var dy = e.touches[0].clientY - e.touches[1].clientY;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (lbStartDist > 0) {
+      lbScale = Math.max(0.5, Math.min(5, lbStartScale * (dist / lbStartDist)));
+      applyZoom(false);
+    }
+  } else if (e.touches.length === 1 && lbDragging) {
+    lbTranslateX = lbBaseTX + (e.touches[0].clientX - lbSX);
+    lbTranslateY = lbBaseTY + (e.touches[0].clientY - lbSY);
+    applyZoom(false);
+  }
+}
+
+function lbTouchEnd(e) {
+  // Key fix: when one finger lifts from a 2-finger zoom, set up drag for the remaining finger
+  if (e.touches.length === 1) {
+    lbDragging = true;
+    lbBaseTX = lbTranslateX;
+    lbBaseTY = lbTranslateY;
+    lbSX = e.touches[0].clientX;
+    lbSY = e.touches[0].clientY;
+  } else if (e.touches.length === 0) {
+    lbDragging = false;
+  }
+}
+
+function closeLightbox() {
+  var wrap = document.getElementById('lb-wrap');
+  wrap.removeEventListener('touchstart', lbTouchStart);
+  wrap.removeEventListener('touchmove', lbTouchMove);
+  wrap.removeEventListener('touchend', lbTouchEnd);
+  wrap.removeEventListener('click', lbClick);
+  document.getElementById('lb').removeEventListener('click', lbBgClick);
+  document.getElementById('lb').className = 'lb-overlay';
+  document.getElementById('lb-img').src = '';
+  resetZoom();
+  document.body.style.overflow = '';
+}
+
+// ====== Video Player (Blob-based, bypasses Range request issue) ======
+var vdBlobUrl = null;
+
+function openVideo(src) {
+  var vd = document.getElementById('vd');
+  var player = document.getElementById('vd-player');
+  var loading = document.getElementById('vd-loading');
+
+  vd.className = 'vd-overlay show';
+  document.body.style.overflow = 'hidden';
+  loading.style.display = 'block';
+  player.style.display = 'none';
+
+  // Revoke previous blob URL to free memory
+  if (vdBlobUrl) { URL.revokeObjectURL(vdBlobUrl); vdBlobUrl = null; }
+  player.removeAttribute('src');
+
+  fetch(src)
+    .then(function(res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.blob();
+    })
+    .then(function(blob) {
+      vdBlobUrl = URL.createObjectURL(blob);
+      player.src = vdBlobUrl;
+      player.style.display = '';
+      loading.style.display = 'none';
+      player.load();
+      player.play().catch(function() {});
+    })
+    .catch(function() {
+      loading.textContent = 'Failed to load video. Please try again later.';
+      loading.style.display = 'block';
+      player.style.display = 'none';
+    });
+}
+
+function closeVideo() {
+  var vd = document.getElementById('vd');
+  var player = document.getElementById('vd-player');
+  player.pause();
+  if (vdBlobUrl) { URL.revokeObjectURL(vdBlobUrl); vdBlobUrl = null; }
+  player.removeAttribute('src');
+  player.style.display = 'none';
+  player.onerror = null;
+  document.getElementById('vd-loading').style.display = 'none';
+  document.getElementById('vd-loading').textContent = 'Loading…';
+  vd.className = 'vd-overlay';
+  document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>
