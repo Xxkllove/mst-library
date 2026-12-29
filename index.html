@@ -158,6 +158,25 @@ body {
   margin-left: 8px;
   font-style: normal;
 }
+.sub-hd {
+  font-size: 15px;
+  font-weight: 700;
+  color: #6c5ce7;
+  margin: 20px 0 12px;
+  padding: 8px 12px;
+  background: #f3f1ff;
+  border-left: 4px solid #6c5ce7;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  align-items: baseline;
+}
+.sub-hd em {
+  font-size: 12px;
+  color: #999;
+  font-weight: 400;
+  margin-left: 8px;
+  font-style: normal;
+}
 
 /* ====== Card ====== */
 .card {
@@ -482,11 +501,8 @@ body {
   <div class="cat-tabs" id="tabs">
     <button class="on" onclick="switchCat('all', this)">全部</button>
     <button onclick="switchCat('intro', this)">莫比乌斯简介</button>
-    <button onclick="switchCat('ppt', this)">莫比乌斯生态篇</button>
-    <button onclick="switchCat('zhaoshang', this)">莫比乌斯商业篇</button>
-    <button onclick="switchCat('private', this)">莫比乌斯团队篇</button>
+    <button onclick="switchCat('courseware', this)">莫比乌斯课件</button>
     <button onclick="switchCat('video', this)">区块链科普视频</button>
-    <button onclick="switchCat('chain', this)">区块链知识科普篇</button>
     <button onclick="switchCat('faq', this)">百问百答</button>
     <button onclick="switchCat('tutorial', this)">莫比乌斯操作指南具体图文视频教程步骤</button>
     <button onclick="switchCat('market', this)">MS市场素材库</button>
@@ -513,9 +529,11 @@ body {
       </div>
     </div>
 
-    <!-- ========== PPT ========== -->
-    <div class="sec" data-cat="ppt">
-      <div class="sec-hd">莫比乌斯生态篇 <em>3条</em></div>
+    <!-- ========== 莫比乌斯课件 ========== -->
+    <div class="sec" data-cat="courseware">
+      <div class="sec-hd">莫比乌斯课件 <em>7条 · 5篇</em></div>
+
+      <div class="sub-hd">生态篇 <em>3条</em></div>
       <div class="card">
         <h3>MS生态篇 · 加密U卡 — MS Visa</h3>
         <p>MS生态模块之加密U卡（Visa卡）专题课件，介绍加密Visa卡的申请、绑定与生态应用。</p>
@@ -534,27 +552,37 @@ body {
         <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
         <a href="_assets/docs/ppt-game.pdf" class="btn btn-p" target="_blank">📄 下载PDF（826KB）</a>
       </div>
-    </div>
 
-    <!-- ========== 商业篇 ========== -->
-    <div class="sec" data-cat="zhaoshang">
-      <div class="sec-hd">莫比乌斯商业篇 <em>1条</em></div>
+      <div class="sub-hd">商业篇 <em>1条</em></div>
       <div class="card">
         <h3>Mobius Strip 商业书</h3>
         <p>Mobius Strip 商业计划书，系统阐述商业模式、生态布局与发展规划。</p>
         <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
         <a href="_assets/docs/business-book.pdf" class="btn btn-p" target="_blank">📄 下载PDF（3.2MB）</a>
       </div>
-    </div>
 
-    <!-- ========== Private Club PPT ========== -->
-    <div class="sec" data-cat="private">
-      <div class="sec-hd">莫比乌斯团队篇 <em>1条</em></div>
+      <div class="sub-hd">团队篇 <em>1条</em></div>
       <div class="card">
         <h3>共识的力量</h3>
         <p>团队篇课件之共识的力量，帮助团队建设与统一认知。</p>
         <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
         <a href="_assets/docs/team-consensus-power.pdf" class="btn btn-p" target="_blank">📄 下载PDF（3.4MB）</a>
+      </div>
+
+      <div class="sub-hd">区块链知识科普篇 <em>1条</em></div>
+      <div class="card">
+        <h3>区块链、公链发展史</h3>
+        <p>系统梳理区块链与公链的发展脉络，帮助新人建立行业认知与底层逻辑。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="_assets/docs/chain-public-chain-history.pdf" class="btn btn-p" target="_blank">📄 下载PDF（6.4MB）</a>
+      </div>
+
+      <div class="sub-hd">操作篇 <em>1条</em></div>
+      <div class="card">
+        <h3>莫比乌斯生态操作指南（课件）</h3>
+        <p>莫比乌斯生态操作指南完整课件，汇总生态各模块的操作流程与步骤说明。</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="_assets/docs/tutorial-ecosystem-guide.pdf" class="btn btn-p" target="_blank">📄 下载PDF（9.0MB）</a>
       </div>
     </div>
 
@@ -566,17 +594,6 @@ body {
         <p>从区块链1.0到3.0的发展脉络，帮助新人建立行业认知，理解Web3时代的底层逻辑。</p>
         <div class="meta"><span class="tag t-video">视频</span>2026-08-03</div>
         <a href="javascript:void(0)" onclick="openVideo(&#39;_assets/videos/blockchain-history-sm.mp4&#39;)" class="btn btn-p">▶ 在线观看</a>
-      </div>
-    </div>
-
-    <!-- ========== 区块链知识科普篇 ========== -->
-    <div class="sec" data-cat="chain">
-      <div class="sec-hd">区块链知识科普篇 <em>1条</em></div>
-      <div class="card">
-        <h3>区块链、公链发展史</h3>
-        <p>系统梳理区块链与公链的发展脉络，帮助新人建立行业认知与底层逻辑。</p>
-        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
-        <a href="_assets/docs/chain-public-chain-history.pdf" class="btn btn-p" target="_blank">📄 下载PDF（6.4MB）</a>
       </div>
     </div>
 
@@ -676,14 +693,6 @@ body {
     <!-- ========== Tutorial ========== -->
     <div class="sec" data-cat="tutorial">
       <div class="sec-hd">莫比乌斯操作指南具体图文视频教程步骤 <em>整理中</em></div>
-
-      <!-- 莫比乌斯生态操作指南课件 -->
-      <div class="card">
-        <h3>莫比乌斯生态操作指南（课件）</h3>
-        <p>莫比乌斯生态操作指南完整课件，汇总生态各模块的操作流程与步骤说明。</p>
-        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
-        <a href="_assets/docs/tutorial-ecosystem-guide.pdf" class="btn btn-p" target="_blank">📄 下载PDF（9.0MB）</a>
-      </div>
 
       <!-- 小狐狸下载教程 -->
       <div class="card">

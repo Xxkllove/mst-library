@@ -158,6 +158,25 @@ body {
   margin-left: 8px;
   font-style: normal;
 }
+.sub-hd {
+  font-size: 15px;
+  font-weight: 700;
+  color: #6c5ce7;
+  margin: 20px 0 12px;
+  padding: 8px 12px;
+  background: #f3f1ff;
+  border-left: 4px solid #6c5ce7;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  align-items: baseline;
+}
+.sub-hd em {
+  font-size: 12px;
+  color: #999;
+  font-weight: 400;
+  margin-left: 8px;
+  font-style: normal;
+}
 
 /* ====== Card ====== */
 .card {
@@ -482,11 +501,8 @@ body {
   <div class="cat-tabs" id="tabs">
     <button class="on" onclick="switchCat('all', this)">전체</button>
     <button onclick="switchCat('intro', this)">모비우스 소개</button>
-    <button onclick="switchCat('ppt', this)">모비우스 생태계편</button>
-    <button onclick="switchCat('zhaoshang', this)">모비우스 비즈니스편</button>
-    <button onclick="switchCat('private', this)">모비우스 팀편</button>
+    <button onclick="switchCat('courseware', this)">모비우스 교육자료</button>
     <button onclick="switchCat('video', this)">블록체인 영상</button>
-    <button onclick="switchCat('chain', this)">블록체인 지식편</button>
     <button onclick="switchCat('faq', this)">자주 묻는 질문</button>
     <button onclick="switchCat('tutorial', this)">모비우스 사용 가이드</button>
     <button onclick="switchCat('market', this)">MS 마케팅 자료실</button>
@@ -512,9 +528,11 @@ body {
       </div>
     </div>
 
-    <!-- ========== PPT ========== -->
-    <div class="sec" data-cat="ppt">
-      <div class="sec-hd">모비우스 생태계편 <em>3건</em></div>
+    <!-- ========== 모비우스 교육자료 ========== -->
+    <div class="sec" data-cat="courseware">
+      <div class="sec-hd">모비우스 교육자료 <em>7건 · 5개 편</em></div>
+
+      <div class="sub-hd">생태계편 <em>3건</em></div>
       <div class="card">
         <h3>MS 생태계 · 암호화 U카드 — MS Visa</h3>
         <p>MS 생태계 암호화 U카드(Visa) 전문 자료로, 암호화 Visa 카드 신청, 연결 및 생태계 활용 방법을 안내합니다.</p>
@@ -533,26 +551,37 @@ body {
         <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
         <a href="/mst-library/_assets/docs/ppt-game.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (826KB)</a>
       </div>
-    </div>
 
-    <div class="sec" data-cat="zhaoshang">
-      <div class="sec-hd">모비우스 비즈니스편 <em>1건</em></div>
+      <div class="sub-hd">비즈니스편 <em>1건</em></div>
       <div class="card">
         <h3>Mobius Strip 비즈니스 북</h3>
         <p>Mobius Strip 사업 계획서로, 비즈니스 모델, 생태계 구성 및 발전 계획을 체계적으로 설명합니다.</p>
         <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
         <a href="/mst-library/_assets/docs/business-book.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (3.2MB)</a>
       </div>
-    </div>
 
-    <!-- ========== Private Club PPT ========== -->
-    <div class="sec" data-cat="private">
-      <div class="sec-hd">모비우스 팀편 <em>1건</em></div>
+      <div class="sub-hd">팀편 <em>1건</em></div>
       <div class="card">
         <h3>컨센서스의 힘</h3>
         <p>팀편 자료 「컨센서스의 힘」으로, 팀 구축과 공통 인식 형성을 돕습니다.</p>
         <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
         <a href="/mst-library/_assets/docs/team-consensus-power.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (3.4MB)</a>
+      </div>
+
+      <div class="sub-hd">블록체인 지식편 <em>1건</em></div>
+      <div class="card">
+        <h3>블록체인·퍼블릭 체인 발전사</h3>
+        <p>블록체인과 퍼블릭 체인의 발전 흐름을 체계적으로 정리하여 신규 사용자의 산업 이해와 기초 논리를 돕습니다.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/chain-public-chain-history.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (6.4MB)</a>
+      </div>
+
+      <div class="sub-hd">조작편 <em>1건</em></div>
+      <div class="card">
+        <h3>모비우스 생태계 운영 가이드 (자료)</h3>
+        <p>모비우스 생태계 운영 가이드 전체 자료로, 각 생태계 모듈의 운영 흐름과 단계별 안내를 종합했습니다.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/tutorial-ecosystem-guide.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (9.0MB)</a>
       </div>
     </div>
 
@@ -564,17 +593,6 @@ body {
         <p>블록체인 1.0에서 3.0까지의 발전 흐름을 통해 신규 사용자가 산업 이해를 넓히고 Web3 시대의 근본 논리를 파악하도록 돕습니다.</p>
         <div class="meta"><span class="tag t-video">영상</span>2026-08-03</div>
         <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/blockchain-history-sm.mp4&#39;)" class="btn btn-p">▶ 시청하기</a>
-      </div>
-    </div>
-
-    <!-- ========== 블록체인 지식편 ========== -->
-    <div class="sec" data-cat="chain">
-      <div class="sec-hd">블록체인 지식편 <em>1건</em></div>
-      <div class="card">
-        <h3>블록체인·퍼블릭 체인 발전사</h3>
-        <p>블록체인과 퍼블릭 체인의 발전 흐름을 체계적으로 정리하여 신규 사용자의 산업 이해와 기초 논리를 돕습니다.</p>
-        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
-        <a href="/mst-library/_assets/docs/chain-public-chain-history.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (6.4MB)</a>
       </div>
     </div>
 
@@ -674,13 +692,6 @@ body {
     <!-- ========== Tutorial ========== -->
     <div class="sec" data-cat="tutorial">
       <div class="sec-hd">모비우스 사용 가이드 <em>준비 중</em></div>
-
-      <div class="card">
-        <h3>모비우스 생태계 운영 가이드 (자료)</h3>
-        <p>모비우스 생태계 운영 가이드 전체 자료로, 각 생태계 모듈의 운영 흐름과 단계별 안내를 종합했습니다.</p>
-        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
-        <a href="/mst-library/_assets/docs/tutorial-ecosystem-guide.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (9.0MB)</a>
-      </div>
 
       <div class="card">
         <h3>[Fox Chat(폭스챗) 다운로드 튜토리얼]</h3>

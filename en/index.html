@@ -158,6 +158,25 @@ body {
   margin-left: 8px;
   font-style: normal;
 }
+.sub-hd {
+  font-size: 15px;
+  font-weight: 700;
+  color: #6c5ce7;
+  margin: 20px 0 12px;
+  padding: 8px 12px;
+  background: #f3f1ff;
+  border-left: 4px solid #6c5ce7;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  align-items: baseline;
+}
+.sub-hd em {
+  font-size: 12px;
+  color: #999;
+  font-weight: 400;
+  margin-left: 8px;
+  font-style: normal;
+}
 
 /* ====== Card ====== */
 .card {
@@ -482,11 +501,8 @@ body {
   <div class="cat-tabs" id="tabs">
     <button class="on" onclick="switchCat('all', this)">All</button>
     <button onclick="switchCat('intro', this)">Mobius Intro</button>
-    <button onclick="switchCat('ppt', this)">Mobius Ecosystem</button>
-    <button onclick="switchCat('zhaoshang', this)">Mobius Business</button>
-    <button onclick="switchCat('private', this)">Mobius Team</button>
+    <button onclick="switchCat('courseware', this)">Mobius Courseware</button>
     <button onclick="switchCat('video', this)">Blockchain Videos</button>
-    <button onclick="switchCat('chain', this)">Blockchain Knowledge</button>
     <button onclick="switchCat('faq', this)">FAQ</button>
     <button onclick="switchCat('tutorial', this)">Mobius How-To Tutorials</button>
     <button onclick="switchCat('market', this)">MS Marketing Library</button>
@@ -512,9 +528,11 @@ body {
       </div>
     </div>
 
-    <!-- ========== PPT ========== -->
-    <div class="sec" data-cat="ppt">
-      <div class="sec-hd">Mobius Ecosystem <em>3 Items</em></div>
+    <!-- ========== Mobius Courseware ========== -->
+    <div class="sec" data-cat="courseware">
+      <div class="sec-hd">Mobius Courseware <em>7 Items · 5 Parts</em></div>
+
+      <div class="sub-hd">Ecosystem <em>3 Items</em></div>
       <div class="card">
         <h3>MS Ecosystem · Crypto U Card — MS Visa</h3>
         <p>Courseware on the MS Ecosystem Crypto U Card (Visa), covering how to apply for, bind, and use the crypto Visa card within the ecosystem.</p>
@@ -533,26 +551,37 @@ body {
         <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
         <a href="/mst-library/_assets/docs/ppt-game.pdf" class="btn btn-p" target="_blank">📄 Download PDF (826KB)</a>
       </div>
-    </div>
 
-    <div class="sec" data-cat="zhaoshang">
-      <div class="sec-hd">Mobius Business <em>1 Item</em></div>
+      <div class="sub-hd">Business <em>1 Item</em></div>
       <div class="card">
         <h3>Mobius Strip Business Book</h3>
         <p>Mobius Strip business plan, systematically explaining the business model, ecosystem layout, and development roadmap.</p>
         <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
         <a href="/mst-library/_assets/docs/business-book.pdf" class="btn btn-p" target="_blank">📄 Download PDF (3.2MB)</a>
       </div>
-    </div>
 
-    <!-- ========== Private Club PPT ========== -->
-    <div class="sec" data-cat="private">
-      <div class="sec-hd">Mobius Team <em>1 Item</em></div>
+      <div class="sub-hd">Team <em>1 Item</em></div>
       <div class="card">
         <h3>The Power of Consensus</h3>
         <p>Team courseware on "The Power of Consensus," supporting team building and shared understanding.</p>
         <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
         <a href="/mst-library/_assets/docs/team-consensus-power.pdf" class="btn btn-p" target="_blank">📄 Download PDF (3.4MB)</a>
+      </div>
+
+      <div class="sub-hd">Blockchain Knowledge <em>1 Item</em></div>
+      <div class="card">
+        <h3>History of Blockchain & Public Chains</h3>
+        <p>A systematic overview of the development of blockchain and public chains, helping newcomers build industry awareness and foundational understanding.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/chain-public-chain-history.pdf" class="btn btn-p" target="_blank">📄 Download PDF (6.4MB)</a>
+      </div>
+
+      <div class="sub-hd">Operation Part <em>1 Item</em></div>
+      <div class="card">
+        <h3>Mobius Ecosystem Operation Guide (Courseware)</h3>
+        <p>Complete courseware for the Mobius Ecosystem Operation Guide, compiling workflows and step-by-step instructions for every ecosystem module.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/tutorial-ecosystem-guide.pdf" class="btn btn-p" target="_blank">📄 Download PDF (9.0MB)</a>
       </div>
     </div>
 
@@ -564,17 +593,6 @@ body {
         <p>The evolution from Blockchain 1.0 to 3.0, helping newcomers build industry awareness and understand the underlying logic of the Web3 era.</p>
         <div class="meta"><span class="tag t-video">Video</span>2026-08-03</div>
         <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/blockchain-history-sm.mp4&#39;)" class="btn btn-p">▶ Watch Now</a>
-      </div>
-    </div>
-
-    <!-- ========== Blockchain Knowledge ========== -->
-    <div class="sec" data-cat="chain">
-      <div class="sec-hd">Blockchain Knowledge <em>1 Item</em></div>
-      <div class="card">
-        <h3>History of Blockchain & Public Chains</h3>
-        <p>A systematic overview of the development of blockchain and public chains, helping newcomers build industry awareness and foundational understanding.</p>
-        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
-        <a href="/mst-library/_assets/docs/chain-public-chain-history.pdf" class="btn btn-p" target="_blank">📄 Download PDF (6.4MB)</a>
       </div>
     </div>
 
@@ -674,13 +692,6 @@ body {
     <!-- ========== Tutorial ========== -->
     <div class="sec" data-cat="tutorial">
       <div class="sec-hd">Mobius How-To Tutorials <em>Coming Soon</em></div>
-
-      <div class="card">
-        <h3>Mobius Ecosystem Operation Guide (Courseware)</h3>
-        <p>Complete courseware for the Mobius Ecosystem Operation Guide, compiling workflows and step-by-step instructions for every ecosystem module.</p>
-        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
-        <a href="/mst-library/_assets/docs/tutorial-ecosystem-guide.pdf" class="btn btn-p" target="_blank">📄 Download PDF (9.0MB)</a>
-      </div>
 
       <div class="card">
         <h3>[Fox Chat Download Tutorial]</h3>
