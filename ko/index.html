@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=yes">
+<title>MST Mobius Strip — 전체 자료 포털</title>
+<style>
+* { margin: 0; padding: 0; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ====== Header ====== */
+.hd {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  padding: 36px 20px 44px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hd::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(108,92,231,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hd h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+.hd h1 b {
+  color: #00cec9;
+  font-weight: 800;
+}
+.hd .sub {
+  color: rgba(255,255,255,0.65);
+  font-size: 14px;
+  max-width: 500px;
+  margin: 0 auto 22px;
+  position: relative;
+  z-index: 1;
+}
+.hd-stats {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  position: relative;
+  z-index: 1;
+}
+.hd-stats > span {
+  padding: 0 18px;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.hd-stats > span:last-child { border-right: none; }
+.hd-stats .n {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  display: block;
+  line-height: 1.2;
+}
+
+/* ====== Container ====== */
+.ct {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ====== Search ====== */
+.srch {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+}
+.srch input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 15px;
+  padding: 6px 0;
+  background: transparent;
+}
+.srch .clr-btn {
+  cursor: pointer;
+  font-size: 20px;
+  color: #bbb;
+  padding: 4px 0 4px 10px;
+  display: none;
+}
+
+/* ====== Category Tabs ====== */
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.cat-tabs button {
+  border: 1px solid #d0d5dd;
+  background: #fff;
+  color: #555;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin: 0 6px 8px 0;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cat-tabs button.on {
+  background: #6c5ce7;
+  color: #fff;
+  border-color: #6c5ce7;
+  box-shadow: 0 2px 8px rgba(108,92,231,0.3);
+}
+
+/* ====== Section ====== */
+.sec {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.sec-hd {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #6c5ce7;
+  display: flex;
+  align-items: baseline;
+}
+.sec-hd em {
+  font-size: 12px;
+  color: #999;
+  font-weight: 400;
+  margin-left: 8px;
+  font-style: normal;
+}
+
+/* ====== Card ====== */
+.card {
+  border: 1px solid #f0f0f0;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: #fafbfc;
+}
+.card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #222;
+}
+.card p {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+.card .meta {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+.card .tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  margin-right: 8px;
+}
+.t-ppt  { background: #ede9fe; color: #7c3aed; }
+.t-video{ background: #fce7f3; color: #db2777; }
+.t-doc  { background: #dbeafe; color: #2563eb; }
+.t-audio{ background: #fef3c7; color: #d97706; }
+.t-img  { background: #e0e7ff; color: #4f46e5; }
+.t-dl   { background: #d1fae5; color: #059669; }
+
+/* ====== Buttons ====== */
+.btn {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 4px;
+  margin-right: 6px;
+  border: none;
+}
+.btn-p {
+  background: #6c5ce7;
+  color: #fff;
+}
+.btn-s {
+  background: #f0f0f0;
+  color: #555;
+}
+
+/* ====== FAQ ====== */
+.faq-banner {
+  background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: #6c5ce7;
+  font-weight: 500;
+}
+.faq-banner a {
+  color: #6c5ce7;
+  text-decoration: underline;
+}
+
+/* FAQ image gallery */
+.faq-gallery {
+  margin-bottom: 16px;
+}
+.faq-gallery-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 10px;
+}
+.faq-img-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -4px;
+}
+.faq-img-item {
+  width: calc(33.33% - 8px);
+  margin: 0 4px 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  cursor: pointer;
+  background: #f5f5f5;
+  -webkit-tap-highlight-color: transparent;
+}
+.faq-img-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.faq-img-item span {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  padding: 6px 0;
+}
+
+/* FAQ Q&A */
+.faq-q {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 0 13px 22px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  color: #333;
+}
+.faq-q::before {
+  content: '▶';
+  position: absolute;
+  left: 0;
+  top: 13px;
+  color: #6c5ce7;
+  font-size: 10px;
+  transition: transform 0.2s;
+  line-height: 1.5;
+}
+.faq-q.on {
+  color: #6c5ce7;
+}
+.faq-q.on::before {
+  content: '▼';
+  font-size: 10px;
+}
+.faq-a {
+  color: #666;
+  font-size: 14px;
+  padding: 10px 0 14px 22px;
+  display: none;
+  line-height: 1.75;
+}
+.faq-q.on + .faq-a {
+  display: block;
+}
+
+/* ====== Lightbox ====== */
+.lb-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.97);
+  z-index: 9999;
+  overflow: hidden;
+  touch-action: none;
+}
+.lb-overlay.show {
+  display: block;
+}
+.lb-zoom-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.lb-zoom-inner {
+  transform-origin: 0 0;
+  transition: transform 0.1s ease-out;
+}
+.lb-zoom-inner.reset {
+  transition: transform 0.3s ease-out;
+}
+.lb-overlay img {
+  display: block;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+}
+.lb-overlay .lb-close {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  color: #fff;
+  font-size: 32px;
+  font-weight: bold;
+  z-index: 10001;
+  cursor: pointer;
+  background: rgba(0,0,0,0.5);
+  width: 40px;
+  height: 40px;
+  line-height: 38px;
+  text-align: center;
+  border-radius: 50%;
+}
+.vd-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9998;
+  justify-content: center;
+  align-items: center;
+}
+.vd-overlay.show {
+  display: flex;
+}
+.vd-overlay video {
+  max-width: 98%;
+  max-height: 85%;
+  border-radius: 6px;
+  outline: none;
+}
+.vd-overlay .vd-close {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  color: #fff;
+  font-size: 32px;
+  font-weight: bold;
+  z-index: 10001;
+  cursor: pointer;
+  background: rgba(0,0,0,0.5);
+  width: 40px;
+  height: 40px;
+  line-height: 38px;
+  text-align: center;
+  border-radius: 50%;
+}
+.vd-loading {
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  padding: 20px;
+}
+.lb-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 22px;
+  line-height: 36px;
+  text-align: center;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ====== States ====== */
+.empty {
+  text-align: center;
+  padding: 50px 20px;
+  color: #999;
+  font-size: 14px;
+}
+.hidden {
+  display: none !important;
+}
+.ft {
+  text-align: center;
+  padding: 24px 20px;
+  color: #bbb;
+  font-size: 12px;
+}
+</style>
+<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'697341e774294ab49f2877999bc2d712'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+
+<!-- ====== Header ====== -->
+<div class="hd">
+  <h1><b>Mobius Strip</b> 한눈에 알아보기</h1>
+  <p class="sub">입문부터 전문가까지 — 모비우스 생태계편, 모비우스 비즈니스편, 모비우스 팀편, 블록체인 영상, 블록체인 지식편, 자주 묻는 질문, 모비우스 사용 가이드, MS 마케팅 자료실. 분류가 명확하여 바로 확인할 수 있습니다.</p>
+  <div class="hd-stats">
+    <span><b class="n">29</b>개 자료</span>
+    <span><b class="n">9</b>개 분류</span>
+    <span><b class="n">&infin;</b> 지속 업데이트</span>
+  </div>
+</div>
+
+<!-- ====== Main ====== -->
+<div class="ct">
+
+  <!-- Search -->
+  <div class="srch">
+    <input id="q" type="text" placeholder="자료 검색..." onkeyup="doSearch()">
+    <span id="clr" class="clr-btn" onclick="clearSearch()">&times;</span>
+  </div>
+
+  <!-- Category Tabs -->
+  <div class="cat-tabs" id="tabs">
+    <button class="on" onclick="switchCat('all', this)">전체</button>
+    <button onclick="switchCat('intro', this)">모비우스 소개</button>
+    <button onclick="switchCat('ppt', this)">모비우스 생태계편</button>
+    <button onclick="switchCat('zhaoshang', this)">모비우스 비즈니스편</button>
+    <button onclick="switchCat('private', this)">모비우스 팀편</button>
+    <button onclick="switchCat('video', this)">블록체인 영상</button>
+    <button onclick="switchCat('chain', this)">블록체인 지식편</button>
+    <button onclick="switchCat('faq', this)">자주 묻는 질문</button>
+    <button onclick="switchCat('tutorial', this)">모비우스 사용 가이드</button>
+    <button onclick="switchCat('market', this)">MS 마케팅 자료실</button>
+  </div>
+
+  <div id="main">
+
+    <div class="sec" data-cat="intro">
+      <div class="sec-hd">모비우스 소개 <em>영상 2개</em></div>
+
+      <!-- Videos -->
+      <div class="card">
+        <h3>MST 소개 영상 (중국어)</h3>
+        <p>MST 모비우스 스트립 프로젝트 공식 소개 영상으로, 프로젝트 배경, 핵심 기술, 경제 모델 및 발전 비전을 종합적으로 안내합니다.</p>
+        <div class="meta"><span class="tag t-audio">영상</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/intro-zh-sm.mp4&#39;)" class="btn btn-p">▶ 시청하기</a>
+      </div>
+      <div class="card">
+        <h3>MST 소개 영상 (영어)</h3>
+        <p>MST Mobius Strip 공식 소개 영상입니다. 프로젝트 배경, 핵심 기술, 경제 모델 및 발전 비전을 종합적으로 안내합니다.</p>
+        <div class="meta"><span class="tag t-audio">영상</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/intro-en-sm.mp4&#39;)" class="btn btn-p">▶ 시청하기</a>
+      </div>
+    </div>
+
+    <!-- ========== PPT ========== -->
+    <div class="sec" data-cat="ppt">
+      <div class="sec-hd">모비우스 생태계편 <em>3건</em></div>
+      <div class="card">
+        <h3>MS 생태계 · 암호화 U카드 — MS Visa</h3>
+        <p>MS 생태계 암호화 U카드(Visa) 전문 자료로, 암호화 Visa 카드 신청, 연결 및 생태계 활용 방법을 안내합니다.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/ppt-visa-card.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (2.8MB)</a>
+      </div>
+      <div class="card">
+        <h3>MS 생태계 · 암호화 메신저 — MS Chat</h3>
+        <p>MS 생태계 암호화 메신저 전문 자료로, 프라이버시 메신저 MS Chat의 기능과 사용법을 소개합니다.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/ppt-chat.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (1.2MB)</a>
+      </div>
+      <div class="card">
+        <h3>MS 생태계 · 체인 게임 — MS Game</h3>
+        <p>MS 생태계 체인 게임 전문 자료로, 카드 체인 게임 MS Game의 플레이 방법과 생태계 가치를 소개합니다.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/ppt-game.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (826KB)</a>
+      </div>
+    </div>
+
+    <div class="sec" data-cat="zhaoshang">
+      <div class="sec-hd">모비우스 비즈니스편 <em>1건</em></div>
+      <div class="card">
+        <h3>Mobius Strip 비즈니스 북</h3>
+        <p>Mobius Strip 사업 계획서로, 비즈니스 모델, 생태계 구성 및 발전 계획을 체계적으로 설명합니다.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/business-book.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (3.2MB)</a>
+      </div>
+    </div>
+
+    <!-- ========== Private Club PPT ========== -->
+    <div class="sec" data-cat="private">
+      <div class="sec-hd">모비우스 팀편 <em>1건</em></div>
+      <div class="card">
+        <h3>컨센서스의 힘</h3>
+        <p>팀편 자료 「컨센서스의 힘」으로, 팀 구축과 공통 인식 형성을 돕습니다.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/team-consensus-power.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (3.4MB)</a>
+      </div>
+    </div>
+
+    <!-- ========== Video ========== -->
+    <div class="sec" data-cat="video">
+      <div class="sec-hd">블록체인 영상 <em>1건</em></div>
+      <div class="card">
+        <h3>블록체인 발전사 영상</h3>
+        <p>블록체인 1.0에서 3.0까지의 발전 흐름을 통해 신규 사용자가 산업 이해를 넓히고 Web3 시대의 근본 논리를 파악하도록 돕습니다.</p>
+        <div class="meta"><span class="tag t-video">영상</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/blockchain-history-sm.mp4&#39;)" class="btn btn-p">▶ 시청하기</a>
+      </div>
+    </div>
+
+    <!-- ========== 블록체인 지식편 ========== -->
+    <div class="sec" data-cat="chain">
+      <div class="sec-hd">블록체인 지식편 <em>1건</em></div>
+      <div class="card">
+        <h3>블록체인·퍼블릭 체인 발전사</h3>
+        <p>블록체인과 퍼블릭 체인의 발전 흐름을 체계적으로 정리하여 신규 사용자의 산업 이해와 기초 논리를 돕습니다.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/chain-public-chain-history.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (6.4MB)</a>
+      </div>
+    </div>
+
+
+    <!-- ========== FAQ ========== -->
+    <div class="sec" data-cat="faq">
+      <div class="sec-hd">자주 묻는 질문 <em>18개 질문 · 이미지 6장</em></div>
+
+      <div class="faq-gallery">
+        <div class="faq-gallery-title">MST 자주 묻는 질문 · 전체 이미지 버전 (클릭하여 크게 보기)</div>
+        <div class="faq-img-row">
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-01.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-01.jpg" alt="MST자주 묻는 질문 1페이지">
+            <span>1 / 6 페이지</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-02.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-02.jpg" alt="MST자주 묻는 질문 2페이지">
+            <span>2 / 6 페이지</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-03.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-03.jpg" alt="MST자주 묻는 질문 3페이지">
+            <span>3 / 6 페이지</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-04.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-04.jpg" alt="MST자주 묻는 질문 4페이지">
+            <span>4 / 6 페이지</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-05.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-05.jpg" alt="MST자주 묻는 질문 5페이지">
+            <span>5 / 6 페이지</span>
+          </div>
+          <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/faq/faq-new-06.jpg')">
+            <img src="/mst-library/_assets/images/faq/faq-new-06.jpg" alt="MST자주 묻는 질문 6페이지">
+            <span>6 / 6 페이지</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-q" onclick="toggleFaq(this)">왜 단계별 투자 금액이 있고 회수 배수도 각각 다른가요?</div>
+        <div class="faq-a">단계별 투자 금액 설계는 다양한 사용자 그룹에 대응하여 자금 규모, 유동성, 위험 감수 능력이 다른 투자자를 정확히 매칭합니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">사용자가 수익 및 보너스로 받는 것은 무엇인가요?</div>
+        <div class="faq-a">MST 토큰을 받으며, 「최소 보장 + 배가」의 이중 구조를 누립니다. 가격이 떨어지면 더 많은 토큰을 얻고, 가격이 오르면 보유 토큰의 가치가 상승해 더 큰 수익을 냅니다. 매일 받은 토큰을 언제든 매도해 현금화하거나 보유해 가치 상승을 기다릴 수 있습니다. 선택권은 전적으로 사용자에게 있습니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">하위가 상위보다 큰 경우에도 추천 관계가 유지되나요?</div>
+        <div class="faq-a">네, 「번(burn, 강등)」 메커니즘이 없습니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">수수료 배당은 전체 네트워크 가중 배당인가요?</div>
+        <div class="faq-a">수수료 배당은 본인 산하 팀의 출금에 따른 배당입니다. 팀 인원이 많을수록 배당이 많아집니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">「소구역(작은 다리)」 실적은 대구역을 제외한 합계인가요, 아니면 더 적은 쪽으로 계산하나요?</div>
+        <div class="faq-a">소구역 실적은 대구역을 제외한 모든 시장의 합계입니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">온체인에서 직접 MST 토큰을 구매할 수 있나요?</div>
+        <div class="faq-a">아직은 직접 구매가 불가하며, 추후 개방될 예정입니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">왜 「폭락 방지」라고 하고 「하락 없음」이라고 하지 않나요?</div>
+        <div class="faq-a">가격 변동은 허용하되 붕괴는 막는 것이 방어의 핵심입니다. 단계별로 슬리피지를 높여 매도 비용을 점점 올리고, 바이백·소각 메커니즘을 발동해 유통량을 지속적으로 줄입니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">토큰이 릴리스된 후 지갑에 보이지 않는 이유는 무엇인가요?</div>
+        <div class="faq-a">TP 지갑의 자산 목록에 MST를 추가해야 합니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">회수 금액에 수수료가 포함되나요?</div>
+        <div class="faq-a">네, 회수 금액에 수수료가 이미 포함되어 있습니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">MST는 실제 프로젝트인가요?</div>
+        <div class="faq-a">MST는 두바이 왕실 기금의 투자를 받고 두바이 크립토 밸리에서 집중 육성하는 프로젝트로, 실제 자본이 뒷받침됩니다. 탈중앙화 거래소, 카드 체인 게임, 익명 채팅, 익명 결제, 탈중앙화 거버넌스 등 5대 생태계를 갖추고 있으며, 익명 결제와 탈중앙화 거버넌스는 이미 구현되었습니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">MST는 사람을 모으는 폰지 사기인가요? 자금줄이 끊기거나 신규 자금이 없어 붕괴할 위험이 있나요?</div>
+        <div class="faq-a">단독 참여도, 공유도 가능합니다. 신규 자금이 없더라도 MST의 세계 최초 순환 프로토콜이 전체 프로젝트를 재활성화하여 끊임없이 순환하고 지속됩니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">계정이 정상적으로 수익 창출, 관계 연결, 보상 수령을 못 하는 이유는 무엇인가요?</div>
+        <div class="faq-a">MST 신규 컨트랙트 시스템에 다중 보안 보호가 업그레이드되어 일부 계정이 정상적으로 수익 창출이나 관계 연결을 못 할 수 있습니다. 아래 4단계 재설정을 수행하면 정상화됩니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">MST Visa 카드로 오프라인(매장) 결제가 가능한가요?</div>
+        <div class="faq-a">네. 가상카드 또는 실물카드를 발급받아 위챗페이(WeChat Pay) 또는 알리페이(Alipay)에 연결하면 결제할 수 있습니다. 현재 전 세계 200개 이상 국가의 결제 채널이 연결되어 있습니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">MST Visa 카드의 수수료는 얼마인가요?</div>
+        <div class="faq-a">MST Visa 카드는 현재 유일하게 거래 수수료가 없는 카드입니다. 실시간 환율을 적용하며 중간 비용이 전혀 없어 사용한 금액 그대로 결제됩니다. 국내에서는 일부 딜러만 소액 수수료를 부과할 수 있습니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">동적 보상과 수수료 배당은 어디에서 받나요?</div>
+        <div class="faq-a">동적 보상과 수수료 배당은 TP 지갑으로 직접 입금됩니다. TP 지갑 홈 → 더보기 도구 → 거래 내역에서 확인할 수 있습니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">팀 실적이 목표를 달성해 승급해야 하는데 왜 아직 등급이 S0로 표시되나요?</div>
+        <div class="faq-a">심사 기준은 팀 실적 + 개인 수익 금액입니다. 팀 실적을 달성했다면 개인 수익 금액만 보충하면 등급이 표시됩니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">현재 MST를 가상카드나 실물카드에 직접 충전해 사용할 수 있나요?</div>
+        <div class="faq-a">현재 신청 절차 진행 중이며, 추후 직접 사용이 가능할 예정입니다.</div>
+
+        <div class="faq-q" onclick="toggleFaq(this)">MS에서 Visa 실물카드를 연결했지만, 위챗페이 결제 연동 시 해외 카드는 지원되지 않는다고 하며 POS 단말기 결제도 되지 않습니다.</div>
+        <div class="faq-a">중국의 규제 통제로 오프라인 결제 및 현금 인출이 일시적으로 제한됩니다! 국내에서는 온라인 결제만 가능합니다! Visa의 최신 기준에 따라 국내 사용은 주의(황색 경고) 등급으로 분류됩니다.</div>
+
+      </div>
+    </div>
+
+    <!-- ========== Tutorial ========== -->
+    <div class="sec" data-cat="tutorial">
+      <div class="sec-hd">모비우스 사용 가이드 <em>준비 중</em></div>
+
+      <div class="card">
+        <h3>모비우스 생태계 운영 가이드 (자료)</h3>
+        <p>모비우스 생태계 운영 가이드 전체 자료로, 각 생태계 모듈의 운영 흐름과 단계별 안내를 종합했습니다.</p>
+        <div class="meta"><span class="tag t-ppt">PPT</span>2026-12</div>
+        <a href="/mst-library/_assets/docs/tutorial-ecosystem-guide.pdf" class="btn btn-p" target="_blank">📄 PDF 다운로드 (9.0MB)</a>
+      </div>
+
+      <div class="card">
+        <h3>[Fox Chat(폭스챗) 다운로드 튜토리얼]</h3>
+        <p style="color:#666;font-size:13px;margin-bottom:10px">(다운로드 및 가입 후 위챗과 동일한 닉네임·프로필 사진으로 설정하면 식별 및 소통이 원활합니다)</p>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.8;font-size:14px;color:#333">
+          <p style="margin:0 0 10px"><b>1️⃣ 안드로이드에서 Fox Chat 다운로드</b></p>
+          <p style="margin:0 0 10px">QQ 브라우저에서 링크를 열고 안내에 따라 다운로드하세요:<br><a href="https://fchat.vip" target="_blank" style="color:#6c5ce7">https://fchat.vip</a></p>
+          <p style="margin:0 0 10px"><b>2️⃣ 아이폰에서 Fox Chat 다운로드</b></p>
+          <p style="margin:0 0 10px">App Store에 해외 Apple ID로 로그인한 뒤 <b>Fox Chat</b>을 검색해 다운로드하세요.</p>
+          <p style="margin:0 0 6px"><b>해외 Apple ID 가입 가이드:</b></p>
+          <p style="margin:0 0 6px">Apple ID에 등록되지 않은 이메일과 인증 문자를 받을 수 있는 휴대폰 번호를 준비하세요. 지역은 미국, 생년월일은 2006년 이전, 이름은 자유롭게 입력합니다.</p>
+          <p style="margin:0 0 6px">중국 본토 번호는 +86을 선택하고 번호와 인증 코드를 입력해 가입을 완료하세요.</p>
+          <p style="margin:0 0 10px">App Store로 돌아가 기존 계정을 로그아웃하고 방금 만든 해외 ID로 로그인한 뒤 <b>Fox Chat</b>을 검색해 다운로드하세요.</p>
+          <p style="margin:0"><b>해외 ID 가입 영상 채널:</b><br><a href="https://weixin.qq.com/sph/AmwU4CWxLT" target="_blank" style="color:#6c5ce7">https://weixin.qq.com/sph/AmwU4CWxLT</a></p>
+        </div>
+        <p style="color:#666;font-size:13px;margin:14px 0 6px">📱 <b>기기별 다운로드 가이드 🦊</b></p>
+        <p style="color:#666;font-size:13px;margin:14px 0 6px">🔓 <b>Fox Chat 내용을 복사할 수 없나요? 권한 설정 가이드:</b> Fox Chat 내 정보나 링크가 복사되지 않을 경우 다음 순서로 설정하세요: 휴대폰 설정 → 개인정보 및 보안 → 기타 권한 → 클립보드 읽기 → Foxchat 앱 선택 → 허용.</p>
+        <div class="faq-gallery" style="margin-top:10px">
+          <div class="faq-img-row">
+            <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/tutorial/foxchat-appstore.jpg')">
+              <img src="/mst-library/_assets/images/tutorial/foxchat-appstore.jpg" alt="FoxChat 앱스토어">
+              <span>App Store 스크린샷</span>
+            </div>
+            <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/tutorial/foxchat-all-phones.jpg')">
+              <img src="/mst-library/_assets/images/tutorial/foxchat-all-phones.jpg" alt="기기별 다운로드 가이드">
+              <span>기기별 다운로드 가이드</span>
+            </div>
+            <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/tutorial/foxchat-copy-permission.jpg')">
+              <img src="/mst-library/_assets/images/tutorial/foxchat-copy-permission.jpg" alt="복사 권한 설정 가이드">
+              <span>복사 권한 설정 가이드</span>
+            </div>
+          </div>
+        </div>
+        <div class="meta"><span class="tag t-dl">튜토리얼</span>2026-08-03</div>
+      </div>
+
+      <div class="card">
+        <h3>TP 지갑 다운로드 및 BSC 지갑 주소 생성 튜토리얼</h3>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.8;font-size:14px;color:#333">
+          <p style="margin:0 0 10px"><b>안드로이드에서 TP 다운로드</b></p>
+          <p style="margin:0 0 6px">1. 미리 가속기(VPN)를 설치하세요 (예: Thunder 가속기)</p>
+          <p style="margin:0 0 6px">2. TP 공식 주소를 복사해 QQ 브라우저에서 여세요:<br><a href="https://tokenpocket.pro" target="_blank" style="color:#6c5ce7">https://tokenpocket.pro</a></p>
+          <p style="margin:0 0 6px">3. 영상 튜토리얼에 따라 다운로드하세요</p>
+          <p style="margin:0 0 10px">4. 비행기 모드를 켠 상태에서 설치하고, 설치 후 비행기 모드를 끈 뒤 지갑을 생성하세요</p>
+          <p style="margin:0 0 10px"><b>아이폰에서 TP 다운로드</b></p>
+          <p style="margin:0 0 10px">해외 ID로 로그인 후 App Store에서 TP를 검색해 다운로드하세요</p>
+          <p style="margin:0 0 10px"><b>TP에서 BNB 스마트 체인 지갑 주소 생성</b></p>
+          <p style="margin:0 0 6px">(이미 지갑이 있다면 「보유」를 눌러 니모닉으로 가져오세요)</p>
+          <p style="margin:0 0 6px">1. 신규 생성 시 「지갑 없음」을 선택하세요</p>
+          <p style="margin:0 0 6px">2. 비밀번호를 설정하세요(숫자 또는 영숫자 조합, 기억하기 쉬운 것으로 모든 지갑에 동일하게 사용)</p>
+          <p style="margin:0 0 6px">3. 「BNB 스마트 체인」을 선택하고 다음을 눌러 니모닉을 생성하세요(반드시 순서대로 기록, 분실 시 자산 복구 불가)</p>
+          <p style="margin:0">4. 기록 후 순서대로 니모닉을 입력해 검증 및 로그인하세요</p>
+        </div>
+        <div class="meta"><span class="tag t-video">영상</span>2026-08-03</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-tp-wallet-sm.mp4')" class="btn btn-p">▶ 시청하기</a>
+      </div>
+
+      <div class="card">
+        <h3>MST 추천 관계 연결 튜토리얼</h3>
+        <p>공식 웹사이트 주소, 추천인 초대 코드, 가스비용 소량의 BNB를 미리 준비하세요</p>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.8;font-size:14px;color:#333">
+          <p style="margin:0 0 6px">1. TP를 열고 하단 「발견」을 누른 뒤 상단 검색창에 MST 공식 주소를 붙여넣으세요:<br><a href="https://www.msapp.net" target="_blank" style="color:#6c5ce7">https://www.msapp.net</a></p>
+          <p style="margin:0 0 6px">2. 접속 후 우측 상단 메뉴를 누르고 우측 하단에서 언어를 전환하세요</p>
+          <p style="margin:0 0 6px">3. 「커뮤니티」를 누른 뒤 「팀 가입」을 선택하세요</p>
+          <p style="margin:0">4. 추천인 초대 코드를 붙여넣고 가스비를 결제하면 연결이 완료됩니다</p>
+        </div>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12-16</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-bind-relation.mp4')" class="btn btn-p">▶ 시청하기</a>
+      </div>
+
+      <div class="card">
+        <h3>보상 수령 및 현금화 튜토리얼 (MST 지갑 추가 및 USDT 교환)</h3>
+        <p>✅ 지갑에 MST 추가　✅ MST를 USDT로 교환　✅ 명확한 순서와 쉬운 방법 — 신규 사용자도 따라 할 수 있고 기존 사용자 복습에도 좋습니다.</p>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12-13</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-wallet-add-usdt.mp4')" class="btn btn-p">▶ 시청하기</a>
+      </div>
+
+      <div class="card">
+        <h3>초기화 튜토리얼: 수익 창출·관계 연결·보상 수령이 안 될 때</h3>
+        <p>MST 신규 컨트랙트 시스템에 다중 보안 보호가 적용되어 일부 업그레이드·인증된 지갑 계정이 수익 창출, 관계 연결, 보상 수령을 정상적으로 못 할 수 있습니다. 아래 순서로 초기화하면 정상 작동합니다.</p>
+        <div style="background:#f8f7ff;border-radius:8px;padding:14px;margin:10px 0;line-height:1.9;font-size:14px;color:#333">
+          <p style="margin:0 0 6px">1️⃣ 지갑을 열고 우측 상단 점 세 개를 누르세요</p>
+          <p style="margin:0 0 6px">2️⃣ 「고급 모드」를 선택하세요</p>
+          <p style="margin:0 0 6px">3️⃣ 「스마트 지갑 관리」를 선택하세요</p>
+          <p style="margin:0">4️⃣ 「초기화」를 누르면 수익 창출, 관계 연결, 보상 수령(수령 가능분)이 정상화됩니다</p>
+        </div>
+        <div class="faq-gallery" style="margin-top:10px">
+          <div class="faq-img-row">
+            <div class="faq-img-item" onclick="openLightbox('/mst-library/_assets/images/tutorial/tutorial-reset-steps.jpg')">
+              <img src="/mst-library/_assets/images/tutorial/tutorial-reset-steps.jpg" alt="초기화 튜토리얼 단계">
+              <span>초기화 단계 스크린샷</span>
+            </div>
+          </div>
+        </div>
+        <div class="meta"><span class="tag t-dl">그림 가이드</span>2026-12-13</div>
+      </div>
+
+      <div class="card">
+        <h3>MST 주문 조회 가이드</h3>
+        <p>영상 안내에 따라 MST 주문 상태와 상세 내역을 확인하세요.</p>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12-13</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-order-query.mp4')" class="btn btn-p">▶ 시청하기</a>
+      </div>
+
+      <div class="card">
+        <h3>Visa 실물카드 연결 튜토리얼</h3>
+        <p>영상 안내에 따라 Visa 실물카드 연결을 완료하세요.</p>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12-13</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-visa-physical-bind.mp4')" class="btn btn-p">▶ 시청하기</a>
+      </div>
+
+      <div class="card">
+        <h3>Visa 가상카드 발급 튜토리얼</h3>
+        <p>영상 안내에 따라 Visa 가상카드 신청 및 개통을 완료하세요.</p>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12-16</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-visa-virtual.mp4')" class="btn btn-p">▶ 시청하기</a>
+      </div>
+
+      <div class="card">
+        <h3>Visa 카드 위챗페이 연결 튜토리얼</h3>
+        <p>영상 안내에 따라 Visa 카드를 위챗페이에 연결하세요. 연결 후 위챗 내에서 바로 사용할 수 있습니다.</p>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12-29</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-wechat-bind-visa.mp4')" class="btn btn-p">▶ 시청하기</a>
+      </div>
+
+      <div class="card">
+        <h3>MST 입출금 튜토리얼</h3>
+        <p>영상 안내에 따라 MST 입금 및 출금 절차를 진행하세요.</p>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12-29</div>
+        <a href="javascript:void(0)" onclick="openVideo('/mst-library/_assets/videos/tutorial-deposit-withdraw.mp4')" class="btn btn-p">▶ 시청하기</a>
+      </div>
+    </div>
+
+    <!-- ========== MS 마케팅 자료실 ========== -->
+    <div class="sec" data-cat="market">
+      <div class="sec-hd">MS 마케팅 자료실 <em>7건</em></div>
+      <div style="font-size:14px;font-weight:700;color:#6c5ce7;margin:16px 0 8px;padding-left:8px;border-left:3px solid #6c5ce7">컨센서스 대회</div>
+      <div class="card">
+        <h3>컨센서스 대회 · 01</h3>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-consensus-1.mp4&#39;)" class="btn btn-p">▶ 시청하기</a>
+      </div>
+      <div class="card">
+        <h3>컨센서스 대회 · 02</h3>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-consensus-2.mp4&#39;)" class="btn btn-p">▶ 시청하기</a>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:#6c5ce7;margin:16px 0 8px;padding-left:8px;border-left:3px solid #6c5ce7">일상 전도</div>
+      <div class="card">
+        <h3>일상 전도 · 01</h3>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-preach-1.mp4&#39;)" class="btn btn-p">▶ 시청하기</a>
+      </div>
+      <div class="card">
+        <h3>일상 전도 · 02 (해외)</h3>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12-29</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-preach-2-overseas.mp4&#39;)" class="btn btn-p">▶ 시청하기</a>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:#6c5ce7;margin:16px 0 8px;padding-left:8px;border-left:3px solid #6c5ce7">입금 모음</div>
+      <div class="card">
+        <h3>입금 모음 · 01</h3>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-deposit-1.mp4&#39;)" class="btn btn-p">▶ 시청하기</a>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:#6c5ce7;margin:16px 0 8px;padding-left:8px;border-left:3px solid #6c5ce7">리셉션</div>
+      <div class="card">
+        <h3>리셉션 · 01</h3>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-party-1.mp4&#39;)" class="btn btn-p">▶ 시청하기</a>
+      </div>
+      <div class="card">
+        <h3>리셉션 · 02</h3>
+        <div class="meta"><span class="tag t-video">영상</span>2026-12</div>
+        <a href="javascript:void(0)" onclick="openVideo(&#39;/mst-library/_assets/videos/market-party-2.mp4&#39;)" class="btn btn-p">▶ 시청하기</a>
+      </div>
+    </div>
+
+
+  </div><!-- /main -->
+
+  <div id="empty" class="empty hidden">일치하는 자료가 없습니다. 다른 키워드를 입력해 보세요.</div>
+</div><!-- /ct -->
+
+<div class="ft">MST Mobius Strip &copy; 2026</div>
+
+<!-- ====== Lightbox ====== -->
+<div class="lb-overlay" id="lb">
+  <span class="lb-close" onclick="closeLightbox()">&times;</span>
+  <div class="lb-zoom-wrap" id="lb-wrap">
+    <div class="lb-zoom-inner" id="lb-inner">
+      <img id="lb-img" src="" alt="" draggable="false">
+    </div>
+  </div>
+</div>
+
+<!-- ====== Video Modal ====== -->
+<div class="vd-overlay" id="vd">
+  <span class="vd-close" onclick="closeVideo()">&times;</span>
+  <div class="vd-loading" id="vd-loading">불러오는 중…</div>
+  <video id="vd-player" src="" controls playsinline webkit-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="true" x5-video-orientation="portraint" preload="auto" style="display:none"></video>
+</div>
+
+<script>
+// ====== Category Switching ======
+function switchCat(cat, btn) {
+  var tabs = document.getElementById('tabs');
+  var buttons = tabs.getElementsByTagName('button');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].className = '';
+  }
+  btn.className = 'on';
+
+  var secs = document.getElementById('main').getElementsByClassName('sec');
+  var emptyEl = document.getElementById('empty');
+  var cnt = 0;
+  for (var j = 0; j < secs.length; j++) {
+    var s = secs[j];
+    if (cat === 'all' || s.getAttribute('data-cat') === cat) {
+      s.style.display = '';
+      cnt++;
+    } else {
+      s.style.display = 'none';
+    }
+  }
+  if (cnt === 0) {
+    emptyEl.className = 'empty';
+  } else {
+    emptyEl.className = 'empty hidden';
+  }
+}
+
+// ====== Search ======
+function doSearch() {
+  var q = document.getElementById('q').value;
+  q = q.replace(/^\s+|\s+$/g, '');
+  var secs = document.getElementById('main').getElementsByClassName('sec');
+  var emptyEl = document.getElementById('empty');
+  var clrEl = document.getElementById('clr');
+
+  if (!q) {
+    clrEl.style.display = 'none';
+    switchCat('all', document.querySelector('#tabs button'));
+    return;
+  }
+  clrEl.style.display = 'block';
+
+  var cnt = 0;
+  for (var i = 0; i < secs.length; i++) {
+    var s = secs[i];
+    var t = (s.textContent || s.innerText || '').toLowerCase();
+    if (t.indexOf(q.toLowerCase()) >= 0) {
+      s.style.display = '';
+      cnt++;
+    } else {
+      s.style.display = 'none';
+    }
+  }
+  if (cnt === 0) {
+    emptyEl.className = 'empty';
+  } else {
+    emptyEl.className = 'empty hidden';
+  }
+}
+
+function clearSearch() {
+  document.getElementById('q').value = '';
+  doSearch();
+}
+
+// ====== FAQ Accordion ======
+function toggleFaq(el) {
+  if (el.className.indexOf(' on') >= 0) {
+    el.className = el.className.replace(' on', '');
+  } else {
+    el.className = el.className + ' on';
+  }
+}
+
+// ====== Image Lightbox with Pinch Zoom ======
+var lbScale = 1;
+var lbStartDist = 0;
+var lbStartScale = 1;
+var lbTranslateX = 0;
+var lbTranslateY = 0;
+var lbBaseTX = 0;
+var lbBaseTY = 0;
+var lbSX = 0;
+var lbSY = 0;
+var lbDragging = false;
+var lbLastTap = 0;
+
+function openLightbox(src) {
+  var hiRes = src.replace('/faq/', '/faq/orig/').replace('/intro/', '/intro/orig/');
+  document.getElementById('lb-img').src = hiRes;
+  document.getElementById('lb').className = 'lb-overlay show';
+  document.body.style.overflow = 'hidden';
+  resetZoom();
+  // Bind events
+  var wrap = document.getElementById('lb-wrap');
+  wrap.addEventListener('touchstart', lbTouchStart, {passive: false});
+  wrap.addEventListener('touchmove', lbTouchMove, {passive: false});
+  wrap.addEventListener('touchend', lbTouchEnd);
+  wrap.addEventListener('click', lbClick);
+  document.getElementById('lb').addEventListener('click', lbBgClick);
+}
+
+function resetZoom() {
+  lbScale = 1;
+  lbTranslateX = 0;
+  lbTranslateY = 0;
+  applyZoom(true);
+}
+
+function applyZoom(reset) {
+  var inner = document.getElementById('lb-inner');
+  inner.className = reset ? 'lb-zoom-inner reset' : 'lb-zoom-inner';
+  inner.style.transform = 'translate(' + lbTranslateX + 'px,' + lbTranslateY + 'px) scale(' + lbScale + ')';
+}
+
+function lbBgClick(e) {
+  if (e.target === this) closeLightbox();
+}
+
+function lbClick(e) {
+  // Double-tap to zoom in/out
+  var now = Date.now();
+  if (now - lbLastTap < 300) {
+    e.preventDefault();
+    if (lbScale > 1) resetZoom();
+    else { lbScale = 2.5; lbTranslateX = 0; lbTranslateY = 0; applyZoom(false); }
+  }
+  lbLastTap = now;
+}
+
+function lbTouchStart(e) {
+  if (e.touches.length === 1) {
+    lbDragging = true;
+    lbBaseTX = lbTranslateX;
+    lbBaseTY = lbTranslateY;
+    lbSX = e.touches[0].clientX;
+    lbSY = e.touches[0].clientY;
+  } else if (e.touches.length === 2) {
+    lbDragging = false;
+    var dx = e.touches[0].clientX - e.touches[1].clientX;
+    var dy = e.touches[0].clientY - e.touches[1].clientY;
+    lbStartDist = Math.sqrt(dx * dx + dy * dy);
+    lbStartScale = lbScale;
+  }
+}
+
+function lbTouchMove(e) {
+  e.preventDefault();
+  if (e.touches.length === 2) {
+    var dx = e.touches[0].clientX - e.touches[1].clientX;
+    var dy = e.touches[0].clientY - e.touches[1].clientY;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (lbStartDist > 0) {
+      lbScale = Math.max(0.5, Math.min(5, lbStartScale * (dist / lbStartDist)));
+      applyZoom(false);
+    }
+  } else if (e.touches.length === 1 && lbDragging) {
+    lbTranslateX = lbBaseTX + (e.touches[0].clientX - lbSX);
+    lbTranslateY = lbBaseTY + (e.touches[0].clientY - lbSY);
+    applyZoom(false);
+  }
+}
+
+function lbTouchEnd(e) {
+  // Key fix: when one finger lifts from a 2-finger zoom, set up drag for the remaining finger
+  if (e.touches.length === 1) {
+    lbDragging = true;
+    lbBaseTX = lbTranslateX;
+    lbBaseTY = lbTranslateY;
+    lbSX = e.touches[0].clientX;
+    lbSY = e.touches[0].clientY;
+  } else if (e.touches.length === 0) {
+    lbDragging = false;
+  }
+}
+
+function closeLightbox() {
+  var wrap = document.getElementById('lb-wrap');
+  wrap.removeEventListener('touchstart', lbTouchStart);
+  wrap.removeEventListener('touchmove', lbTouchMove);
+  wrap.removeEventListener('touchend', lbTouchEnd);
+  wrap.removeEventListener('click', lbClick);
+  document.getElementById('lb').removeEventListener('click', lbBgClick);
+  document.getElementById('lb').className = 'lb-overlay';
+  document.getElementById('lb-img').src = '';
+  resetZoom();
+  document.body.style.overflow = '';
+}
+
+// ====== Video Player (Blob-based, bypasses Range request issue) ======
+var vdBlobUrl = null;
+
+function openVideo(src) {
+  var vd = document.getElementById('vd');
+  var player = document.getElementById('vd-player');
+  var loading = document.getElementById('vd-loading');
+
+  vd.className = 'vd-overlay show';
+  document.body.style.overflow = 'hidden';
+  loading.style.display = 'block';
+  player.style.display = 'none';
+
+  // Revoke previous blob URL to free memory
+  if (vdBlobUrl) { URL.revokeObjectURL(vdBlobUrl); vdBlobUrl = null; }
+  player.removeAttribute('src');
+
+  fetch(src)
+    .then(function(res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.blob();
+    })
+    .then(function(blob) {
+      vdBlobUrl = URL.createObjectURL(blob);
+      player.src = vdBlobUrl;
+      player.style.display = '';
+      loading.style.display = 'none';
+      player.load();
+      player.play().catch(function() {});
+    })
+    .catch(function() {
+      loading.textContent = '영상을 불러오지 못했습니다. 나중에 다시 시도해 주세요.';
+      loading.style.display = 'block';
+      player.style.display = 'none';
+    });
+}
+
+function closeVideo() {
+  var vd = document.getElementById('vd');
+  var player = document.getElementById('vd-player');
+  player.pause();
+  if (vdBlobUrl) { URL.revokeObjectURL(vdBlobUrl); vdBlobUrl = null; }
+  player.removeAttribute('src');
+  player.style.display = 'none';
+  player.onerror = null;
+  document.getElementById('vd-loading').style.display = 'none';
+  document.getElementById('vd-loading').textContent = '불러오는 중…';
+  vd.className = 'vd-overlay';
+  document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>
